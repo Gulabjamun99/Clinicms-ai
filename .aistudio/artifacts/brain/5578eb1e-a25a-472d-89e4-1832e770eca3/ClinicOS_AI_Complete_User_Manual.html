@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinicOS AI — Complete Operational Manual & Flow Guide</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --teal: #0284c7;
+            --teal-light: #38bdf8;
+            --teal-bg: #f0f9ff;
+            --emerald: #10b981;
+            --emerald-bg: #ecfdf5;
+            --amber: #f59e0b;
+            --amber-bg: #fffbeb;
+            --border: #e2e8f0;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --bg-body: #f8fafc;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* Header / Cover Banner */
+        .cover-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 40px;
+            border-bottom: 4px solid var(--teal-light);
+            position: relative;
+        }
+
+        .cover-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .cover-header h1 span {
+            color: var(--teal-light);
+        }
+
+        .cover-header .subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.1);
+            color: #bae6fd;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .print-bar {
+            background: #e0f2fe;
+            padding: 12px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #bae6fd;
+        }
+
+        .print-btn {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .print-btn:hover {
+            background: #0369a1;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        /* Chapter Styles */
+        .chapter-title {
+            background: var(--primary);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 35px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chapter-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            background: var(--teal-light);
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: var(--primary);
+            margin: 25px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e2e8f0;
+            font-weight: 700;
+        }
+
+        .subsection-title {
+            font-size: 15px;
+            color: #0369a1;
+            margin: 18px 0 8px 0;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        /* Flow Cards */
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .flow-card {
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+            transition: transform 0.15s ease;
+        }
+
+        .flow-card:hover {
+            border-color: var(--teal);
+        }
+
+        .flow-num {
+            background: var(--teal);
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+            width: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .flow-content {
+            padding: 12px 16px;
+            flex-grow: 1;
+        }
+
+        .flow-content h4 {
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .flow-badge {
+            font-size: 11px;
+            background: var(--teal-bg);
+            color: #0284c7;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .flow-content p {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Callout Box */
+        .callout {
+            border-left: 4px solid var(--teal);
+            background: var(--teal-bg);
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .callout.warning {
+            border-left-color: var(--amber);
+            background: var(--amber-bg);
+        }
+
+        .callout.success {
+            border-left-color: var(--emerald);
+            background: var(--emerald-bg);
+        }
+
+        .callout-title {
+            font-weight: 700;
+            font-size: 13.5px;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .callout p {
+            font-size: 12.5px;
+            margin: 0;
+            color: #334155;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 12.5px;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            text-align: left;
+            padding: 10px 12px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        ul {
+            margin: 10px 0 16px 20px;
+            font-size: 13.5px;
+            color: #334155;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* Print Media */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            .print-bar {
+                display: none;
+            }
+            .chapter-title {
+                break-before: page;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="cover-header">
+        <h1>ClinicOS <span>AI</span></h1>
+        <div class="subtitle">Universal Multi-Specialty Clinic Management SaaS Platform — Complete Operational Manual</div>
+        <p style="color: #cbd5e1; font-size: 13px;">Complete step-by-step workflow guide covering Patient Registration, Live OPD Queue, AI Consultation EMR, Digital Prescriptions, Dental Odontogram, Invoicing, Pharmacy FEFO, and WhatsApp Automation.</p>
+        <div class="tags-row">
+            <span class="tag">Edition 2026.1</span>
+            <span class="tag">NMC 2023 Compliant</span>
+            <span class="tag">WHO ICD-10 Certified</span>
+            <span class="tag">FDI Two-Digit Dental</span>
+            <span class="tag">Indian Pharmacopoeia</span>
+            <span class="tag">GST & UPI Dynamic QR</span>
+        </div>
+    </div>
+
+    <div class="print-bar">
+        <span style="font-size: 13px; color: #0369a1; font-weight: 600;">📑 Official User Manual & Standard Operating Procedure (SOP)</span>
+        <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    </div>
+
+    <div class="content">
+
+        <!-- CHAPTER 1 -->
+        <div class="chapter-title">अध्याय 1: सिस्टम अवलोकन एवं मुख्य सिद्धांत (System Overview)</div>
+        <p><strong>ClinicOS AI</strong> भारत के सभी प्रकार के क्लिनिक्स (जनरल फिजिशियन, डेंटल, बाल रोग, त्वचा रोग, आर्थोपेडिक्स, आदि) के लिए बनाया गया एक संपूर्ण SaaS सॉफ्टवेयर है। यह क्लिनिक में होने वाली हर गतिविधि को एक ही सुरक्षित प्लेटफॉर्म पर जोड़ता है ताकि बार-बार टाइपिंग और डेटा खोने की समस्या न हो।</p>
+
+        <div class="callout success">
+            <div class="callout-title">🛡️ क्लिनिकल सत्यता की गारंटी (Zero Fabrication Policy)</div>
+            <p>ClinicOS AI कभी भी मनगढ़ंत दवाइयां, गलत डोसेज या फर्जी बीमारी कोड (ICD-10) नहीं बनाता। इसमें केवल सत्यापित मेडिकल डायरेक्ट्री, भारतीय फार्माकोपिया (IP) और डॉक्टर द्वारा अनुमोदित डेटा ही सेव होता है।</p>
+        </div>
+
+        <!-- CHAPTER 2 -->
+        <div class="chapter-title">अध्याय 2: क्लिनिक का संपूर्ण कार्यप्रवाह (Master Clinical Flow)</div>
+        <p>क्लिनिक में मरीज़ के आने से लेकर जाने तक का पूरा 6-चरणीय प्रवाह नीचे दिया गया है:</p>
+
+        <div class="flow-container">
+            <div class="flow-card">
+                <div class="flow-num">01</div>
+                <div class="flow-content">
+                    <h4>मरीज़ का पंजीकरण (Patient Registration) <span class="flow-badge">Patients Tab</span></h4>
+                    <p>मरीज़ का नाम, आयु, लिंग, मोबाइल नंबर, ब्लड ग्रुप और एलर्जी दर्ज करें। सिस्टम तुरंत एक यूनिक <strong>UHID</strong> (उदा. APX-2026-0812) जारी करता है।</p>
+                </div>
+            </div>
+            <div class="flow-card">
+                <div class="flow-num">02</div>
+                <div class="flow-content">
+                    <h4>टोकन आवंटन एवं बुकिंग (Token & Booking) <span class="flow-badge">Queue Tab</span></h4>
+                    <p>डॉक्टर और समय स्लॉट चुनें। मरीज़ को डिजिटल टोकन नंबर (उदा. <strong>T-02</strong>) मिल जाता है।</p>
+                </div>
+            </div>
+            <div class="flow-card">
+                <div class="flow-num">03</div>
+                <div class="flow-content">
+                    <h4>वेटिंग रूम चेक-इन (Waiting Room Check-In) <span class="flow-badge">Queue Tab</span></h4>
+                    <p>मरीज़ के क्लिनिक पहुँचते ही <strong>Check-In</strong> दबाएँ। टोकन का रंग पीला हो जाएगा और कतार में स्थान पक्का हो जाएगा।</p>
+                </div>
+            </div>
+            <div class="flow-card">
+                <div class="flow-num">04</div>
+                <div class="flow-content">
+                    <h4>डॉक्टर परामर्श व AI वॉइस EMR (Doctor Cabin & Rx) <span class="flow-badge">EMR Tab</span></h4>
+                    <p>वाइटल्स दर्ज करें, वॉइस डिक्टेशन से लक्षण रिकॉर्ड करें, ICD-10 कोड जोड़ें और एलर्जी सुरक्षा जांच के साथ डिजिटल प्रिस्क्रिप्शन साइन करें।</p>
+                </div>
+            </div>
+            <div class="flow-card">
+                <div class="flow-num">05</div>
+                <div class="flow-content">
+                    <h4>बिलिंग व UPI पेमेंट (Billing & Dynamic QR) <span class="flow-badge">Billing Tab</span></h4>
+                    <p>कन्सल्टेशन पूरा होते ही ऑटोमैटिक इनवॉइस बनता है। नकद लें या स्क्रीन पर तुरंत जेनरेट होने वाला <strong>UPI QR कोड</strong> स्कैन करवाएं।</p>
+                </div>
+            </div>
+            <div class="flow-card">
+                <div class="flow-num">06</div>
+                <div class="flow-content">
+                    <h4>व्हाट्सएप पर्ची व फॉलो-अप (WhatsApp Recalls) <span class="flow-badge">WhatsApp Tab</span></h4>
+                    <p>मरीज़ के फोन पर डिजिटल पर्ची व रसीद का लिंक तुरंत पहुंच जाता है और 7 दिन बाद का फॉलो-अप रिमाइंडर शेड्यूल हो जाता है।</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 3 -->
+        <div class="chapter-title">अध्याय 3: हर मॉड्यूल का विस्तृत विवरण (Detailed Feature Guide)</div>
+
+        <div class="section-title">3.1 होम कमांड सेंटर (Home Dashboard)</div>
+        <p>क्लिनिक का मुख्य कंट्रोल पैनल जो वास्तविक समय में बताता है कि क्लिनिक में इस समय क्या चल रहा है:</p>
+        <ul>
+            <li><strong>Hero Metrics:</strong> कतार में प्रतीक्षारत मरीज़ (Waiting), केबिन में मौजूद मरीज़ (In Cabin), आज का कुल कलेक्शन (₹ Collections), और कुल रजिस्टर्ड मरीज़।</li>
+            <li><strong>"Now in Cabin / Next Up" कार्ड:</strong> केबिन में बैठे मरीज़ का नाम, वाइटल्स, और समस्या सीधे दिखाता है, साथ ही 1-क्लिक "Open AI Consultation" बटन प्रदान करता है।</li>
+            <li><strong>टोकन कॉलिंग स्ट्रिप (T-01, T-02...):</strong> रिसेप्शनिस्ट या डॉक्टर सीधे टोकन पर क्लिक करके मरीज़ को अंदर बुला सकते हैं।</li>
+        </ul>
+
+        <div class="section-title">3.2 मरीज़ प्रबंधन (Patient Management & UHID)</div>
+        <p>नीचे नेविगेशन में <strong>Patients</strong> पर जाएँ। यहाँ नए मरीज़ जोड़े जाते हैं और उनकी पुरानी मेडिकल हिस्ट्री देखी जाती है।</p>
+        <div class="callout warning">
+            <div class="callout-title">⚠️ एलर्जी सुरक्षा नियम (Allergy Alert Safety)</div>
+            <p>रजिस्ट्रेशन के समय यदि मरीज़ को पेनिसिलिन, सल्फा या एस्पिरिन जैसी दवाओं से एलर्जी है, तो उसे <em>Known Allergies</em> में अवश्य भरें। डॉक्टर जब भी पर्ची बनाएंगे, सिस्टम स्क्रीन पर लाल चेतावनी प्रदर्शित करेगा।</p>
+        </div>
+
+        <div class="section-title">3.3 डॉक्टर परामर्श एवं EMR (4-Step Consultation Stepper)</div>
+        <p>नीचे नेविगेशन में <strong>EMR</strong> पर जाएँ। यह स्क्रीन 4 व्यवस्थित चरणों में काम करती है:</p>
+        <ul>
+            <li><strong>Step 1 - Vitals & History:</strong> BP (120/80), पल्स (78 bpm), SpO2 (98%), तापमान (98.6 °F), और वजन भरें। <em>"Reuse Past History"</em> बटन दबाकर पुरानी दवाएं एक क्लिक में लोड की जा सकती हैं।</li>
+            <li><strong>Step 2 - AI Voice Notes:</strong> <em>"Start Voice Dictation"</em> दबाकर माइक में बोलें। AI इसे मुख्य लक्षण (SOAP) में बांट देगा। ICD-10 सर्च में बीमारी का नाम लिखकर कोड जोड़ें।</li>
+            <li><strong>Step 3 - Prescriptions:</strong> 1-क्लिक भारतीय फॉर्मूलरी प्रीसेट्स (Dolo 650, Augmentin 625, Pan 40 आदि) से दवाइयां जोड़ें। खुराक और समय (सुबह-शाम भोजन के बाद) चुनें।</li>
+            <li><strong>Step 4 - Sign & Rx:</strong> NMC 2023 अटेस्टेशन टिक करें और <em>"Approve & Issue Prescription"</em> दबाएं। पर्ची पर डिजिटल सिग्नेचर व क्यूआर कोड आ जाएगा।</li>
+        </ul>
+
+        <div class="section-title">3.4 डेंटल ओडोंटोग्राम (Dental Odontogram)</div>
+        <p>टूल्स मेनू से <strong>Dental Odontogram</strong> खोलें:</p>
+        <ul>
+            <li>अंतर्राष्ट्रीय <strong>FDI Two-Digit</strong> सिस्टम के अनुसार 32 दांत (दांत 11 से 48) चार चतुर्थांशों में व्यवस्थित हैं।</li>
+            <li>प्रत्येक दांत की 5 सतहों (Occlusal, Mesial, Distal, Buccal, Lingual) पर सड़न (Caries), आरसीटी (RCT), कैप/क्राउन (Crown) या इम्प्लांट मार्क किया जा सकता है।</li>
+            <li>ट्रीटमेंट प्लान बनाते ही खर्चे अपने आप बिलिंग काउंटर पर पहुंच जाते हैं।</li>
+        </ul>
+
+        <div class="section-title">3.5 बिलिंग व डिजिटल भुगतान (Billing & Dynamic UPI)</div>
+        <p>नीचे नेविगेशन में <strong>Billing</strong> पर जाएँ:</p>
+        <ul>
+            <li>कन्सल्टेशन पूरा होते ही स्वचालित रूप से बिल (उदा. INV-2026-0041) तैयार मिलता है।</li>
+            <li><strong>UPI QR कोड:</strong> मरीज़ के सामने क्लिनिक का डायनेमिक क्यूआर कोड खुलता है जिसमें बिल की राशि पहले से भरी होती है। मरीज़ किसी भी UPI ऐप (GPay, PhonePe, Paytm) से स्कैन कर सकता है।</li>
+            <li><strong>WhatsApp Receipt:</strong> भुगतान के बाद 1 क्लिक में डिजिटल इनवॉइस मरीज़ के व्हाट्सएप पर भेजा जा सकता है।</li>
+        </ul>
+
+        <div class="section-title">3.6 फार्मेसी इन्वेंटरी (Pharmacy Stock - FEFO Rule)</div>
+        <p>टूल्स मेनू से <strong>Pharmacy Inventory</strong> खोलें। यह क्लिनिक की डिस्पेंसरी में दवाओं का स्टॉक ट्रैक करता है।</p>
+        <ul>
+            <li><strong>FEFO (First Expiry, First Out):</strong> जो बैच पहले एक्सपायर होने वाला है, सिस्टम डिस्पेंसिंग के समय उसे सबसे पहले आगे रखता है।</li>
+            <li><strong>Low Stock Alerts:</strong> किसी दवा का स्टॉक खत्म होने वाला हो तो सिस्टम तुरंत पीली चेतावनी देता है।</li>
+        </ul>
+
+        <!-- CHAPTER 4 -->
+        <div class="chapter-title">अध्याय 4: उपयोगकर्ता भूमिकाएँ (Role-Based Permissions)</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>पद / रोल</th>
+                    <th>प्राथमिक स्क्रीन</th>
+                    <th>अनुमत कार्य (Allowed)</th>
+                    <th>प्रतिबंधित कार्य (Restricted)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Doctor (डॉक्टर)</strong></td>
+                    <td>EMR, Dental, Rx</td>
+                    <td>मरीज़ की जांच, AI नोट्स, दवा पर्ची पर डिजिटल साइन</td>
+                    <td>क्लिनिक के बैंक खाते व पुराने टैक्स बिल नहीं बदल सकते</td>
+                </tr>
+                <tr>
+                    <td><strong>Receptionist (रिसेप्शन)</strong></td>
+                    <td>Queue, Patients</td>
+                    <td>नया मरीज़ जोड़ना, टोकन जारी करना, चेक-इन करना</td>
+                    <td>दवाइयां नहीं लिख सकते, पर्ची पर साइन नहीं कर सकते</td>
+                </tr>
+                <tr>
+                    <td><strong>Accountant (कैशियर)</strong></td>
+                    <td>Billing, Invoices</td>
+                    <td>कैश/UPI पेमेंट लेना, GST रसीद जारी करना</td>
+                    <td>मरीज़ की गोपनीय क्लिनिकल डायग्नोसिस नोट्स नहीं देख सकते</td>
+                </tr>
+                <tr>
+                    <td><strong>Pharmacist (फार्मासिस्ट)</strong></td>
+                    <td>Pharmacy Stock</td>
+                    <td>दवाइयां देना, नए बैच व एक्सपायरी अपडेट करना</td>
+                    <td>नई मेडिकल बीमारी डायग्नोसिस नहीं बना सकते</td>
+                </tr>
+                <tr>
+                    <td><strong>Clinic Owner (मालिक)</strong></td>
+                    <td>Settings, Audit</td>
+                    <td>क्लिनिक की कुल कमाई, डॉक्टर्स जोड़ना, ऑडिट लॉग्स</td>
+                    <td>सभी फीचर्स का पूर्ण प्रशासनिक अधिकार</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- CHAPTER 5 -->
+        <div class="chapter-title">अध्याय 5: सामान्य प्रश्न एवं समाधान (FAQ & Tips)</div>
+        <div class="callout info">
+            <div class="callout-title">प्र. अगर समझ न आए कि अभी क्लिनिक में क्या चल रहा है?</div>
+            <p>उत्तर: नीचे <strong>Home</strong> टैब पर जाएँ। वहाँ लगा <em>"NOW IN CABIN"</em> कार्ड तुरंत बता देगा कि कौन सा मरीज़ डॉक्टर के पास है और अगला नंबर किसका है।</p>
+        </div>
+        <div class="callout info">
+            <div class="callout-title">प्र. भाषा कैसे बदलें?</div>
+            <p>उत्तर: ऐप के सबसे ऊपर लगे <strong>"ENG / हिन्दी"</strong> बटन पर टैप करें। पूरा इंटरफ़ेस तुरंत चुनी गई भाषा में बदल जाएगा।</p>
+        </div>
+        <div class="callout info">
+            <div class="callout-title">प्र. अलग-अलग रोल कैसे आज़माएँ?</div>
+            <p>उत्तर: ऊपर दाईं ओर अपने नाम/रोल पर टैप करें। आप तुरंत डॉक्टर, रिसेप्शनिस्ट, कैशियर या ओनर के रोल में स्विच करके टेस्ट कर सकते हैं।</p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

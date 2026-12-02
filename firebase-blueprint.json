@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "ClinicWorkspace": {
+      "title": "ClinicWorkspace",
+      "description": "Multi-specialty clinic tenant configuration and authorized staff member UIDs.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "tagline": { "type": "string" },
+        "city": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "gstin": { "type": "string" },
+        "registrationNo": { "type": "string" },
+        "clinicProfile": { "type": "string" },
+        "dentalModuleEnabled": { "type": "boolean" },
+        "pharmacyModuleEnabled": { "type": "boolean" },
+        "defaultConsultationFee": { "type": "number" },
+        "upiVpa": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "memberUids", "name", "clinicProfile", "createdAt", "updatedAt"]
+    },
+    "ClinicDoctor": {
+      "title": "ClinicDoctor",
+      "description": "Registered doctor belonging to a clinic workspace for doctor-scoped patient isolation.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "specialization": { "type": "string" },
+        "qualification": { "type": "string" },
+        "councilRegistrationNo": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "consultationFee": { "type": "number" },
+        "cabinName": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerUid", "memberUids", "name", "specialization", "createdAt", "updatedAt"]
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "Patient demographic record scoped to clinic and assigned primary doctor.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "uhid": { "type": "string" },
+        "name": { "type": "string" },
+        "age": { "type": "integer" },
+        "gender": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "allergies": { "type": "array" },
+        "chronicConditions": { "type": "array" },
+        "primaryDoctorId": { "type": "string" },
+        "primaryDoctorName": { "type": "string" },
+        "registeredDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerUid", "memberUids", "uhid", "name", "phone", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Doctor-scoped appointment & OPD token record (booked at desk or via WhatsApp).",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "patientPhone": { "type": "string" },
+        "patientUhid": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "specialty": { "type": "string" },
+        "date": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string" },
+        "tokenNumber": { "type": "string" },
+        "notes": { "type": "string" },
+        "bookingSource": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerUid", "memberUids", "patientId", "patientName", "patientPhone", "doctorId", "date", "timeSlot", "status", "createdAt", "updatedAt"]
+    },
+    "LabReport": {
+      "title": "LabReport",
+      "description": "Patient diagnostic/lab report or clinical test result shared upon request.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "patientPhone": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "reportTitle": { "type": "string" },
+        "category": { "type": "string" },
+        "labName": { "type": "string" },
+        "summaryFindings": { "type": "string" },
+        "reportDate": { "type": "string" },
+        "reportUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerUid", "memberUids", "patientId", "reportTitle", "summaryFindings", "createdAt", "updatedAt"]
+    },
+    "Prescription": {
+      "title": "Prescription",
+      "description": "Immutable doctor-signed clinical prescription.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "rxNumber": { "type": "string" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "patientUhid": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "doctorCouncilRegNo": { "type": "string" },
+        "diagnosis": { "type": "string" },
+        "signatureApproved": { "type": "boolean" },
+        "payloadJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerUid", "memberUids", "rxNumber", "patientId", "doctorId", "doctorCouncilRegNo", "signatureApproved", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Clinic invoice with itemized charges, payment state and balance.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "invoiceNumber": { "type": "string" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "patientUhid": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "netTotal": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "paid": { "type": "boolean" },
+        "payloadJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerUid", "memberUids", "invoiceNumber", "patientId", "netTotal", "amountPaid", "paid", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Immutable idempotent payment ledger entry.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "invoiceId": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "amount": { "type": "number" },
+        "idempotencyKey": { "type": "string" },
+        "payloadJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerUid", "memberUids", "invoiceId", "receiptNumber", "amount", "idempotencyKey", "createdAt", "updatedAt"]
+    },
+    "WhatsAppInboundRequest": {
+      "title": "WhatsAppInboundRequest",
+      "description": "Patient WhatsApp self-service request for booking, lab report, Rx, or bill.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "patientPhone": { "type": "string" },
+        "patientName": { "type": "string" },
+        "patientId": { "type": "string" },
+        "intentType": { "type": "string" },
+        "incomingMessage": { "type": "string" },
+        "botReplySummary": { "type": "string" },
+        "status": { "type": "string" },
+        "receivedAt": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerUid", "memberUids", "patientPhone", "intentType", "incomingMessage", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLogEvent": {
+      "title": "AuditLogEvent",
+      "description": "Immutable clinical & billing audit log event.",
+      "type": "object",
+      "properties": {
+        "clinicId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "timestamp": { "type": "string" },
+        "userName": { "type": "string" },
+        "userRole": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clinicId", "ownerUid", "memberUids", "action", "details", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/clinics/{clinicId}": {
+      "schema": { "$ref": "#/entities/ClinicWorkspace" },
+      "description": "Active clinic workspace root document"
+    },
+    "/clinics/{clinicId}/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/ClinicDoctor" },
+      "description": "Clinic doctors directory"
+    },
+    "/clinics/{clinicId}/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Patient records scoped to clinic and assigned doctor"
+    },
+    "/clinics/{clinicId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Appointments & OPD tokens"
+    },
+    "/clinics/{clinicId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/LabReport" },
+      "description": "Patient diagnostic/lab reports"
+    },
+    "/clinics/{clinicId}/prescriptions/{rxId}": {
+      "schema": { "$ref": "#/entities/Prescription" },
+      "description": "Immutable signed clinical prescriptions"
+    },
+    "/clinics/{clinicId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Clinic invoices"
+    },
+    "/clinics/{clinicId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Immutable payment ledger"
+    },
+    "/clinics/{clinicId}/whatsapp_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/WhatsAppInboundRequest" },
+      "description": "WhatsApp self-service booking/report/bill requests"
+    },
+    "/clinics/{clinicId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogEvent" },
+      "description": "Immutable clinic audit logs"
+    }
+  }
+}

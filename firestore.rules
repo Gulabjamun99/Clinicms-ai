@@ -1,0 +1,581 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBoundedMemberList(uids) {
+      return uids is list && uids.size() >= 1 && uids.size() <= 25 && (uids[0] is string);
+    }
+
+    function isClinicMemberData(data) {
+      return isSignedIn() && isBoundedMemberList(data.memberUids) && (request.auth.uid in data.memberUids);
+    }
+
+    function isClinicMemberList(data) {
+      return isSignedIn() && (request.auth.uid in data.memberUids);
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function hasValidServerTimestampsCreate(data) {
+      return data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function hasValidServerTimestampsUpdate(data, oldData) {
+      return data.createdAt == oldData.createdAt &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSubcollectionBase(data, clinicId) {
+      return data.clinicId == clinicId &&
+             isValidId(data.ownerUid) &&
+             isBoundedMemberList(data.memberUids) &&
+             (data.ownerUid in data.memberUids);
+    }
+
+    function isValidClinicWorkspace(data) {
+      return isValidId(data.ownerUid) &&
+             isBoundedMemberList(data.memberUids) &&
+             (data.ownerUid in data.memberUids) &&
+             isBoundedString(data.name, 2, 160) &&
+             isBoundedString(data.clinicProfile, 2, 40) &&
+             (!('tagline' in data) || isBoundedString(data.tagline, 0, 200)) &&
+             (!('city' in data) || isBoundedString(data.city, 0, 100)) &&
+             (!('address' in data) || isBoundedString(data.address, 0, 300)) &&
+             (!('phone' in data) || isBoundedString(data.phone, 0, 40)) &&
+             (!('email' in data) || isBoundedString(data.email, 0, 120)) &&
+             (!('gstin' in data) || isBoundedString(data.gstin, 0, 40)) &&
+             (!('registrationNo' in data) || isBoundedString(data.registrationNo, 0, 80)) &&
+             (!('upiVpa' in data) || isBoundedString(data.upiVpa, 0, 120)) &&
+             (!('dentalModuleEnabled' in data) || data.dentalModuleEnabled is bool) &&
+             (!('pharmacyModuleEnabled' in data) || data.pharmacyModuleEnabled is bool) &&
+             (!('queueModuleEnabled' in data) || data.queueModuleEnabled is bool) &&
+             (!('aiEmrModuleEnabled' in data) || data.aiEmrModuleEnabled is bool) &&
+             (!('billingModuleEnabled' in data) || data.billingModuleEnabled is bool) &&
+             (!('whatsappModuleEnabled' in data) || data.whatsappModuleEnabled is bool) &&
+             (!('onboardingCompleted' in data) || data.onboardingCompleted is bool) &&
+             (!('soloPractice' in data) || data.soloPractice is bool) &&
+             (!('defaultConsultationFee' in data) || (data.defaultConsultationFee is number && data.defaultConsultationFee >= 0 && data.defaultConsultationFee <= 100000)) &&
+             (!('whatsappBusinessPhone' in data) || isBoundedString(data.whatsappBusinessPhone, 0, 40)) &&
+             (!('whatsappPhoneNumberId' in data) || isBoundedString(data.whatsappPhoneNumberId, 0, 80)) &&
+             (!('whatsappWabaId' in data) || isBoundedString(data.whatsappWabaId, 0, 80)) &&
+             (!('whatsappAutoBotEnabled' in data) || data.whatsappAutoBotEnabled is bool);
+    }
+
+    function isValidClinicIntegration(data, clinicId) {
+      return isValidSubcollectionBase(data, clinicId) &&
+             (!('phoneNumberId' in data) || isBoundedString(data.phoneNumberId, 0, 80)) &&
+             (!('wabaId' in data) || isBoundedString(data.wabaId, 0, 80)) &&
+             (!('accessToken' in data) || isBoundedString(data.accessToken, 0, 1024));
+    }
+
+    function isValidDoctor(data, clinicId) {
+      return isValidSubcollectionBase(data, clinicId) &&
+             isBoundedString(data.name, 2, 120) &&
+             isBoundedString(data.specialization, 1, 120) &&
+             (!('qualification' in data) || isBoundedString(data.qualification, 0, 120)) &&
+             (!('councilRegistrationNo' in data) || isBoundedString(data.councilRegistrationNo, 0, 80)) &&
+             (!('phone' in data) || isBoundedString(data.phone, 0, 40)) &&
+             (!('email' in data) || isBoundedString(data.email, 0, 120)) &&
+             (!('cabinName' in data) || isBoundedString(data.cabinName, 0, 60)) &&
+             (!('consultationFee' in data) || (data.consultationFee is number && data.consultationFee >= 0 && data.consultationFee <= 100000)) &&
+             (!('active' in data) || data.active is bool);
+    }
+
+    function isValidPatient(data, clinicId) {
+      return isValidSubcollectionBase(data, clinicId) &&
+             isBoundedString(data.uhid, 3, 60) &&
+             isBoundedString(data.name, 1, 120) &&
+             isBoundedString(data.phone, 5, 40) &&
+             (!('age' in data) || (data.age is int && data.age >= 0 && data.age <= 140)) &&
+             (!('gender' in data) || isBoundedString(data.gender, 0, 20)) &&
+             (!('email' in data) || isBoundedString(data.email, 0, 120)) &&
+             (!('address' in data) || isBoundedString(data.address, 0, 300)) &&
+             (!('bloodGroup' in data) || isBoundedString(data.bloodGroup, 0, 12)) &&
+             (!('primaryDoctorId' in data) || isBoundedString(data.primaryDoctorId, 0, 128)) &&
+             (!('primaryDoctorName' in data) || isBoundedString(data.primaryDoctorName, 0, 120)) &&
+             (!('registeredDate' in data) || isBoundedString(data.registeredDate, 0, 40)) &&
+             (!('allergies' in data) || (data.allergies is list && data.allergies.size() <= 20 && (data.allergies.size() == 0 || data.allergies[0] is string))) &&
+             (!('chronicConditions' in data) || (data.chronicConditions is list && data.chronicConditions.size() <= 20 && (data.chronicConditions.size() == 0 || data.chronicConditions[0] is string)));
+    }
+
+    function isValidAppointment(data, clinicId) {
+      return isValidSubcollectionBase(data, clinicId) &&
+             isBoundedString(data.patientId, 1, 128) &&
+             isBoundedString(data.patientName, 1, 120) &&
+             isBoundedString(data.patientPhone, 5, 40) &&
+             isBoundedString(data.doctorId, 1, 128) &&
+             isBoundedString(data.date, 4, 40) &&
+             isBoundedString(data.timeSlot, 2, 40) &&
+             isBoundedString(data.status, 2, 40) &&
+             (!('patientUhid' in data) || isBoundedString(data.patientUhid, 0, 60)) &&
+             (!('doctorName' in data) || isBoundedString(data.doctorName, 0, 120)) &&
+             (!('specialty' in data) || isBoundedString(data.specialty, 0, 120)) &&
+             (!('category' in data) || isBoundedString(data.category, 0, 60)) &&
+             (!('tokenNumber' in data) || isBoundedString(data.tokenNumber, 0, 20)) &&
+             (!('notes' in data) || isBoundedString(data.notes, 0, 500)) &&
+             (!('bookingSource' in data) || isBoundedString(data.bookingSource, 0, 40));
+    }
+
+    function isValidReport(data, clinicId) {
+      return isValidSubcollectionBase(data, clinicId) &&
+             isBoundedString(data.patientId, 1, 128) &&
+             isBoundedString(data.reportTitle, 2, 160) &&
+             isBoundedString(data.summaryFindings, 1, 2000) &&
+             (!('patientName' in data) || isBoundedString(data.patientName, 0, 120)) &&
+             (!('patientPhone' in data) || isBoundedString(data.patientPhone, 0, 40)) &&
+             (!('doctorId' in data) || isBoundedString(data.doctorId, 0, 128)) &&
+             (!('doctorName' in data) || isBoundedString(data.doctorName, 0, 120)) &&
+             (!('category' in data) || isBoundedString(data.category, 0, 80)) &&
+             (!('labName' in data) || isBoundedString(data.labName, 0, 160)) &&
+             (!('reportDate' in data) || isBoundedString(data.reportDate, 0, 40)) &&
+             (!('reportUrl' in data) || isBoundedString(data.reportUrl, 0, 500));
+    }
+
+    function isValidPrescription(data, clinicId) {
+      return isValidSubcollectionBase(data, clinicId) &&
+             isBoundedString(data.rxNumber, 3, 60) &&
+             isBoundedString(data.patientId, 1, 128) &&
+             isBoundedString(data.doctorId, 1, 128) &&
+             isBoundedString(data.doctorCouncilRegNo, 2, 80) &&
+             data.signatureApproved == true &&
+             (!('patientName' in data) || isBoundedString(data.patientName, 0, 120)) &&
+             (!('patientUhid' in data) || isBoundedString(data.patientUhid, 0, 60)) &&
+             (!('doctorName' in data) || isBoundedString(data.doctorName, 0, 120)) &&
+             (!('diagnosis' in data) || isBoundedString(data.diagnosis, 0, 500)) &&
+             (!('payloadJson' in data) || isBoundedString(data.payloadJson, 0, 50000));
+    }
+
+    function isValidInvoice(data, clinicId) {
+      return isValidSubcollectionBase(data, clinicId) &&
+             isBoundedString(data.invoiceNumber, 3, 60) &&
+             isBoundedString(data.patientId, 1, 128) &&
+             data.netTotal is number && data.netTotal >= 0 &&
+             data.amountPaid is number && data.amountPaid >= 0 &&
+             data.paid is bool &&
+             (!('patientName' in data) || isBoundedString(data.patientName, 0, 120)) &&
+             (!('patientUhid' in data) || isBoundedString(data.patientUhid, 0, 60)) &&
+             (!('doctorId' in data) || isBoundedString(data.doctorId, 0, 128)) &&
+             (!('payloadJson' in data) || isBoundedString(data.payloadJson, 0, 50000));
+    }
+
+    function isValidPayment(data, clinicId) {
+      return isValidSubcollectionBase(data, clinicId) &&
+             isBoundedString(data.invoiceId, 1, 128) &&
+             isBoundedString(data.receiptNumber, 3, 60) &&
+             isBoundedString(data.idempotencyKey, 4, 128) &&
+             data.amount is number && data.amount > 0 &&
+             (!('payloadJson' in data) || isBoundedString(data.payloadJson, 0, 20000));
+    }
+
+    function isValidWhatsAppRequest(data, clinicId) {
+      return isValidSubcollectionBase(data, clinicId) &&
+             isBoundedString(data.patientPhone, 5, 40) &&
+             isBoundedString(data.intentType, 2, 40) &&
+             isBoundedString(data.incomingMessage, 1, 2000) &&
+             isBoundedString(data.status, 2, 40) &&
+             (!('patientName' in data) || isBoundedString(data.patientName, 0, 120)) &&
+             (!('patientId' in data) || isBoundedString(data.patientId, 0, 128)) &&
+             (!('botReplySummary' in data) || isBoundedString(data.botReplySummary, 0, 4000)) &&
+             (!('receivedAt' in data) || isBoundedString(data.receivedAt, 0, 60));
+    }
+
+    function isValidGenericSyncDoc(data, clinicId) {
+      return isValidSubcollectionBase(data, clinicId) &&
+             isBoundedString(data.payloadJson, 2, 50000);
+    }
+
+    function isValidAuditLog(data, clinicId) {
+      return isValidSubcollectionBase(data, clinicId) &&
+             isBoundedString(data.action, 2, 80) &&
+             isBoundedString(data.details, 1, 2000) &&
+             (!('timestamp' in data) || isBoundedString(data.timestamp, 0, 60)) &&
+             (!('userName' in data) || isBoundedString(data.userName, 0, 120)) &&
+             (!('userRole' in data) || isBoundedString(data.userRole, 0, 60));
+    }
+
+    // Root clinic workspace document
+    match /clinics/{clinicId} {
+      allow list: if isClinicMemberList(existing());
+      allow get: if isValidId(clinicId) && isClinicMemberData(existing());
+      allow create: if isSignedIn() &&
+                       isValidId(clinicId) &&
+                       incoming().ownerUid == request.auth.uid &&
+                       clinicId == request.auth.uid &&
+                       incoming().keys().hasAll(['ownerUid', 'memberUids', 'name', 'clinicProfile', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly([
+                         'ownerUid', 'memberUids', 'name', 'tagline', 'city', 'address', 'phone',
+                         'email', 'gstin', 'registrationNo', 'clinicProfile', 'dentalModuleEnabled',
+                         'pharmacyModuleEnabled', 'queueModuleEnabled', 'aiEmrModuleEnabled',
+                         'billingModuleEnabled', 'whatsappModuleEnabled', 'onboardingCompleted', 'soloPractice',
+                         'defaultConsultationFee', 'upiVpa',
+                         'whatsappBusinessPhone', 'whatsappPhoneNumberId', 'whatsappWabaId', 'whatsappAutoBotEnabled',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidClinicWorkspace(incoming()) &&
+                       hasValidServerTimestampsCreate(incoming());
+      allow update: if isValidId(clinicId) &&
+                       isSignedIn() &&
+                       existing().ownerUid == request.auth.uid &&
+                       incoming().ownerUid == existing().ownerUid &&
+                       isValidClinicWorkspace(incoming()) &&
+                       hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'memberUids', 'name', 'tagline', 'city', 'address', 'phone', 'email',
+                         'gstin', 'registrationNo', 'clinicProfile', 'dentalModuleEnabled',
+                         'pharmacyModuleEnabled', 'queueModuleEnabled', 'aiEmrModuleEnabled',
+                         'billingModuleEnabled', 'whatsappModuleEnabled', 'onboardingCompleted', 'soloPractice',
+                         'defaultConsultationFee', 'upiVpa',
+                         'whatsappBusinessPhone', 'whatsappPhoneNumberId', 'whatsappWabaId', 'whatsappAutoBotEnabled',
+                         'updatedAt'
+                       ]);
+      allow delete: if isValidId(clinicId) && isSignedIn() && existing().ownerUid == request.auth.uid;
+
+      // Owner-managed staff RBAC role assignments (prevents client-side privilege escalation)
+      match /staff/{staffUid} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(staffUid) && isClinicMemberData(existing());
+        allow create: if isValidId(staffUid) &&
+                         isSignedIn() &&
+                         clinicId == request.auth.uid &&
+                         incoming().clinicId == clinicId &&
+                         incoming().ownerUid == request.auth.uid &&
+                         incoming().uid == staffUid &&
+                         incoming().role in ['CLINIC_OWNER', 'DOCTOR', 'RECEPTIONIST', 'ACCOUNTANT', 'PHARMACIST'] &&
+                         isBoundedMemberList(incoming().memberUids) &&
+                         (request.auth.uid in incoming().memberUids) &&
+                         isBoundedString(incoming().name, 1, 120) &&
+                         (!('email' in incoming()) || isBoundedString(incoming().email, 0, 120)) &&
+                         (!('active' in incoming()) || incoming().active is bool) &&
+                         hasValidServerTimestampsCreate(incoming());
+        allow update: if isValidId(staffUid) &&
+                         isSignedIn() &&
+                         existing().ownerUid == request.auth.uid &&
+                         incoming().clinicId == existing().clinicId &&
+                         incoming().ownerUid == existing().ownerUid &&
+                         incoming().uid == existing().uid &&
+                         incoming().role in ['CLINIC_OWNER', 'DOCTOR', 'RECEPTIONIST', 'ACCOUNTANT', 'PHARMACIST'] &&
+                         hasValidServerTimestampsUpdate(incoming(), existing());
+        allow delete: if isValidId(staffUid) && isSignedIn() && existing().ownerUid == request.auth.uid;
+      }
+
+      // Staff join requests (signed-in staff requests access; only clinic owner can approve/remove)
+      match /join_requests/{requesterUid} {
+        allow list: if isSignedIn() && clinicId == request.auth.uid;
+        allow get: if isSignedIn() && (request.auth.uid == requesterUid || clinicId == request.auth.uid);
+        allow create: if isValidId(requesterUid) &&
+                         isSignedIn() &&
+                         request.auth.uid == requesterUid &&
+                         incoming().clinicId == clinicId &&
+                         incoming().uid == requesterUid &&
+                         incoming().status == 'PENDING' &&
+                         incoming().requestedRole in ['DOCTOR', 'RECEPTIONIST', 'ACCOUNTANT', 'PHARMACIST'] &&
+                         isBoundedString(incoming().name, 1, 120) &&
+                         hasValidServerTimestampsCreate(incoming());
+        allow update, delete: if isSignedIn() && clinicId == request.auth.uid;
+      }
+
+      // Per-clinic private integration credentials (owner-only read/write to protect Meta accessToken)
+      match /integrations/{integrationId} {
+        allow list: if isSignedIn() && existing().ownerUid == request.auth.uid;
+        allow get: if isValidId(integrationId) && isSignedIn() && existing().ownerUid == request.auth.uid;
+        allow create: if isValidId(integrationId) &&
+                         isSignedIn() &&
+                         request.auth.uid == clinicId &&
+                         incoming().ownerUid == request.auth.uid &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['clinicId', 'ownerUid', 'memberUids', 'phoneNumberId', 'wabaId', 'accessToken', 'createdAt', 'updatedAt']) &&
+                         isValidClinicIntegration(incoming(), clinicId) &&
+                         hasValidServerTimestampsCreate(incoming());
+        allow update: if isValidId(integrationId) &&
+                         isSignedIn() &&
+                         existing().ownerUid == request.auth.uid &&
+                         incoming().clinicId == existing().clinicId &&
+                         incoming().ownerUid == existing().ownerUid &&
+                         isValidClinicIntegration(incoming(), clinicId) &&
+                         hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'phoneNumberId', 'wabaId', 'accessToken', 'updatedAt']);
+        allow delete: if isValidId(integrationId) && isSignedIn() && existing().ownerUid == request.auth.uid;
+      }
+
+      match /doctors/{doctorId} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(doctorId) && isClinicMemberData(existing());
+        allow create: if isValidId(doctorId) &&
+                         isSignedIn() &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().ownerUid == clinicId &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'name', 'specialization', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly([
+                           'clinicId', 'ownerUid', 'memberUids', 'name', 'specialization', 'qualification',
+                           'councilRegistrationNo', 'phone', 'email', 'consultationFee', 'cabinName', 'active', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidDoctor(incoming(), clinicId) &&
+                         hasValidServerTimestampsCreate(incoming());
+        allow update: if isValidId(doctorId) &&
+                         isClinicMemberData(existing()) &&
+                         incoming().clinicId == existing().clinicId &&
+                         incoming().ownerUid == existing().ownerUid &&
+                         isValidDoctor(incoming(), clinicId) &&
+                         hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'memberUids', 'name', 'specialization', 'qualification', 'councilRegistrationNo',
+                           'phone', 'email', 'consultationFee', 'cabinName', 'active', 'updatedAt'
+                         ]);
+        allow delete: if isValidId(doctorId) && isSignedIn() && existing().ownerUid == request.auth.uid;
+      }
+
+      match /patients/{patientId} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(patientId) && isClinicMemberData(existing());
+        allow create: if isValidId(patientId) &&
+                         isSignedIn() &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'uhid', 'name', 'phone', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly([
+                           'clinicId', 'ownerUid', 'memberUids', 'uhid', 'name', 'age', 'gender', 'phone', 'email',
+                           'address', 'bloodGroup', 'allergies', 'chronicConditions', 'primaryDoctorId', 'primaryDoctorName',
+                           'registeredDate', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidPatient(incoming(), clinicId) &&
+                         hasValidServerTimestampsCreate(incoming());
+        allow update: if isValidId(patientId) &&
+                         isClinicMemberData(existing()) &&
+                         incoming().clinicId == existing().clinicId &&
+                         incoming().ownerUid == existing().ownerUid &&
+                         isValidPatient(incoming(), clinicId) &&
+                         hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'memberUids', 'name', 'age', 'gender', 'phone', 'email', 'address', 'bloodGroup',
+                           'allergies', 'chronicConditions', 'primaryDoctorId', 'primaryDoctorName', 'updatedAt'
+                         ]);
+        allow delete: if isValidId(patientId) && isSignedIn() && existing().ownerUid == request.auth.uid;
+      }
+
+      match /appointments/{appointmentId} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(appointmentId) && isClinicMemberData(existing());
+        allow create: if isValidId(appointmentId) &&
+                         isSignedIn() &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'patientId', 'patientName', 'patientPhone', 'doctorId', 'date', 'timeSlot', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly([
+                           'clinicId', 'ownerUid', 'memberUids', 'patientId', 'patientName', 'patientPhone', 'patientUhid',
+                           'doctorId', 'doctorName', 'specialty', 'date', 'timeSlot', 'category', 'status',
+                           'tokenNumber', 'notes', 'bookingSource', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidAppointment(incoming(), clinicId) &&
+                         hasValidServerTimestampsCreate(incoming());
+        allow update: if isValidId(appointmentId) &&
+                         isClinicMemberData(existing()) &&
+                         incoming().clinicId == existing().clinicId &&
+                         incoming().ownerUid == existing().ownerUid &&
+                         isValidAppointment(incoming(), clinicId) &&
+                         hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'memberUids', 'status', 'notes', 'timeSlot', 'date', 'doctorId', 'doctorName', 'updatedAt'
+                         ]);
+        allow delete: if isValidId(appointmentId) && isClinicMemberData(existing());
+      }
+
+      match /reports/{reportId} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(reportId) && isClinicMemberData(existing());
+        allow create: if isValidId(reportId) &&
+                         isSignedIn() &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'patientId', 'reportTitle', 'summaryFindings', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly([
+                           'clinicId', 'ownerUid', 'memberUids', 'patientId', 'patientName', 'patientPhone',
+                           'doctorId', 'doctorName', 'reportTitle', 'category', 'labName', 'summaryFindings',
+                           'reportDate', 'reportUrl', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidReport(incoming(), clinicId) &&
+                         hasValidServerTimestampsCreate(incoming());
+        allow update: if isValidId(reportId) &&
+                         isClinicMemberData(existing()) &&
+                         incoming().clinicId == existing().clinicId &&
+                         incoming().ownerUid == existing().ownerUid &&
+                         isValidReport(incoming(), clinicId) &&
+                         hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'memberUids', 'reportTitle', 'category', 'labName', 'summaryFindings', 'reportDate', 'reportUrl', 'updatedAt'
+                         ]);
+        allow delete: if isValidId(reportId) && isSignedIn() && existing().ownerUid == request.auth.uid;
+      }
+
+      match /prescriptions/{rxId} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(rxId) && isClinicMemberData(existing());
+        allow create: if isValidId(rxId) &&
+                         isSignedIn() &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'rxNumber', 'patientId', 'doctorId', 'doctorCouncilRegNo', 'signatureApproved', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly([
+                           'clinicId', 'ownerUid', 'memberUids', 'rxNumber', 'patientId', 'patientName', 'patientUhid',
+                           'doctorId', 'doctorName', 'doctorCouncilRegNo', 'diagnosis', 'signatureApproved', 'payloadJson',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidPrescription(incoming(), clinicId) &&
+                         hasValidServerTimestampsCreate(incoming());
+        allow update, delete: if false; // Clinical prescriptions are immutable statutory records
+      }
+
+      match /invoices/{invoiceId} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(invoiceId) && isClinicMemberData(existing());
+        allow create: if isValidId(invoiceId) &&
+                         isSignedIn() &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'invoiceNumber', 'patientId', 'netTotal', 'amountPaid', 'paid', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly([
+                           'clinicId', 'ownerUid', 'memberUids', 'invoiceNumber', 'patientId', 'patientName',
+                           'patientUhid', 'doctorId', 'netTotal', 'amountPaid', 'paid', 'payloadJson', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidInvoice(incoming(), clinicId) &&
+                         hasValidServerTimestampsCreate(incoming());
+        allow update: if isValidId(invoiceId) &&
+                         isClinicMemberData(existing()) &&
+                         incoming().clinicId == existing().clinicId &&
+                         incoming().ownerUid == existing().ownerUid &&
+                         isValidInvoice(incoming(), clinicId) &&
+                         hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'memberUids', 'amountPaid', 'paid', 'payloadJson', 'updatedAt'
+                         ]);
+        allow delete: if isValidId(invoiceId) && isSignedIn() && existing().ownerUid == request.auth.uid;
+      }
+
+      match /payments/{paymentId} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(paymentId) && isClinicMemberData(existing());
+        allow create: if isValidId(paymentId) &&
+                         isSignedIn() &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'invoiceId', 'receiptNumber', 'amount', 'idempotencyKey', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly([
+                           'clinicId', 'ownerUid', 'memberUids', 'invoiceId', 'receiptNumber', 'amount',
+                           'idempotencyKey', 'payloadJson', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidPayment(incoming(), clinicId) &&
+                         hasValidServerTimestampsCreate(incoming());
+        allow update, delete: if false; // Financial ledger records are immutable
+      }
+
+      match /whatsapp_requests/{requestId} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(requestId) && isClinicMemberData(existing());
+        allow create: if isValidId(requestId) &&
+                         isSignedIn() &&
+                         request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'patientPhone', 'intentType', 'incomingMessage', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly([
+                           'clinicId', 'ownerUid', 'memberUids', 'patientPhone', 'patientName', 'patientId',
+                           'intentType', 'incomingMessage', 'botReplySummary', 'status', 'receivedAt', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidWhatsAppRequest(incoming(), clinicId) &&
+                         hasValidServerTimestampsCreate(incoming());
+        allow update: if isValidId(requestId) &&
+                         isClinicMemberData(existing()) &&
+                         incoming().clinicId == existing().clinicId &&
+                         incoming().ownerUid == existing().ownerUid &&
+                         isValidWhatsAppRequest(incoming(), clinicId) &&
+                         hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'memberUids', 'patientId', 'patientName', 'botReplySummary', 'status', 'updatedAt'
+                         ]);
+        allow delete: if isValidId(requestId) && isClinicMemberData(existing());
+      }
+
+      match /dental/{toothKey} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(toothKey) && isClinicMemberData(existing());
+        allow create: if isValidId(toothKey) && isSignedIn() && request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'payloadJson', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['clinicId', 'ownerUid', 'memberUids', 'payloadJson', 'createdAt', 'updatedAt']) &&
+                         isValidGenericSyncDoc(incoming(), clinicId) && hasValidServerTimestampsCreate(incoming());
+        allow update: if isValidId(toothKey) && isClinicMemberData(existing()) &&
+                         incoming().clinicId == existing().clinicId && incoming().ownerUid == existing().ownerUid &&
+                         isValidGenericSyncDoc(incoming(), clinicId) && hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'payloadJson', 'updatedAt']);
+        allow delete: if isValidId(toothKey) && isClinicMemberData(existing());
+      }
+
+      match /inventory/{medicineId} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(medicineId) && isClinicMemberData(existing());
+        allow create: if isValidId(medicineId) && isSignedIn() && request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'payloadJson', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['clinicId', 'ownerUid', 'memberUids', 'payloadJson', 'createdAt', 'updatedAt']) &&
+                         isValidGenericSyncDoc(incoming(), clinicId) && hasValidServerTimestampsCreate(incoming());
+        allow update: if isValidId(medicineId) && isClinicMemberData(existing()) &&
+                         incoming().clinicId == existing().clinicId && incoming().ownerUid == existing().ownerUid &&
+                         isValidGenericSyncDoc(incoming(), clinicId) && hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'payloadJson', 'updatedAt']);
+        allow delete: if isValidId(medicineId) && isSignedIn() && existing().ownerUid == request.auth.uid;
+      }
+
+      match /followups/{taskId} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(taskId) && isClinicMemberData(existing());
+        allow create: if isValidId(taskId) && isSignedIn() && request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'payloadJson', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['clinicId', 'ownerUid', 'memberUids', 'payloadJson', 'createdAt', 'updatedAt']) &&
+                         isValidGenericSyncDoc(incoming(), clinicId) && hasValidServerTimestampsCreate(incoming());
+        allow update: if isValidId(taskId) && isClinicMemberData(existing()) &&
+                         incoming().clinicId == existing().clinicId && incoming().ownerUid == existing().ownerUid &&
+                         isValidGenericSyncDoc(incoming(), clinicId) && hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'payloadJson', 'updatedAt']);
+        allow delete: if isValidId(taskId) && isClinicMemberData(existing());
+      }
+
+      match /comm_jobs/{jobId} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(jobId) && isClinicMemberData(existing());
+        allow create: if isValidId(jobId) && isSignedIn() && request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'payloadJson', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['clinicId', 'ownerUid', 'memberUids', 'payloadJson', 'createdAt', 'updatedAt']) &&
+                         isValidGenericSyncDoc(incoming(), clinicId) && hasValidServerTimestampsCreate(incoming());
+        allow update: if isValidId(jobId) && isClinicMemberData(existing()) &&
+                         incoming().clinicId == existing().clinicId && incoming().ownerUid == existing().ownerUid &&
+                         isValidGenericSyncDoc(incoming(), clinicId) && hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'payloadJson', 'updatedAt']);
+        allow delete: if isValidId(jobId) && isSignedIn() && existing().ownerUid == request.auth.uid;
+      }
+
+      match /audit_logs/{logId} {
+        allow list: if isClinicMemberList(existing());
+        allow get: if isValidId(logId) && isClinicMemberData(existing());
+        allow create: if isValidId(logId) && isSignedIn() && request.auth.uid in incoming().memberUids &&
+                         incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'action', 'details', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['clinicId', 'ownerUid', 'memberUids', 'timestamp', 'userName', 'userRole', 'action', 'details', 'createdAt', 'updatedAt']) &&
+                         isValidAuditLog(incoming(), clinicId) && hasValidServerTimestampsCreate(incoming());
+        allow update, delete: if false; // Audit trail is append-only
+      }
+    }
+  }
+}

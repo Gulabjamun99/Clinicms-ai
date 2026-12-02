@@ -1,0 +1,13 @@
+{
+  "name": "clinicos-whatsapp-webhook",
+  "version": "1.0.0",
+  "description": "Official Meta WhatsApp Cloud API Webhook for ClinicOS AI — Self-Service Patient Appointment Booking, Lab Reports & Bills synced with Firebase Firestore",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "firebase-admin": "^13.0.0"
+  }
+}

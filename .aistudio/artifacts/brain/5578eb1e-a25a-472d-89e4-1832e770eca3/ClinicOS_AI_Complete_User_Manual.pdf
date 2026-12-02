@@ -1,0 +1,656 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 9 0 R >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 10 0 R >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 11 0 R >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 12 0 R >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 13 0 R >>
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 14 0 R >>
+endobj
+9 0 obj
+<< /Length 4612 >>
+stream
+0.060 0.090 0.160 rg
+0.00 520.00 595.28 322.00 re f
+0.060 0.720 0.850 rg
+0.00 516.00 595.28 4.00 re f
+BT /F2 32 Tf 1.000 1.000 1.000 rg 50.00 750.00 Td (ClinicOS) Tj ET
+BT /F2 32 Tf 0.200 0.800 0.900 rg 185.00 750.00 Td ( AI) Tj ET
+BT /F2 10 Tf 0.400 0.600 0.800 rg 50.00 725.00 Td (UNIVERSAL CLINICAL MANAGEMENT SAAS PLATFORM) Tj ET
+BT /F2 16 Tf 1.000 1.000 1.000 rg 50.00 665.00 Td (COMPLETE SYSTEM MANUAL & OPERATIONAL GUIDE) Tj ET
+BT /F1 10.5 Tf 0.800 0.850 0.900 rg 50.00 645.00 Td (Step-by-Step Clinical Workflows, Architecture, Multi-Specialty EMR & Billing Guide) Tj ET
+0.120 0.180 0.280 rg
+50.00 605.00 113.00 16.00 re f
+BT /F2 7.5 Tf 0.500 0.850 1.000 rg 57.00 610.00 Td (OPD Queue & Tokens) Tj ET
+0.120 0.180 0.280 rg
+169.00 605.00 80.00 16.00 re f
+BT /F2 7.5 Tf 0.500 0.850 1.000 rg 176.00 610.00 Td (Voice AI EMR) Tj ET
+0.120 0.180 0.280 rg
+255.00 605.00 74.50 16.00 re f
+BT /F2 7.5 Tf 0.500 0.850 1.000 rg 262.00 610.00 Td (NMC 2023 Rx) Tj ET
+0.120 0.180 0.280 rg
+335.50 605.00 102.00 16.00 re f
+BT /F2 7.5 Tf 0.500 0.850 1.000 rg 342.50 610.00 Td (Dental FDI Chart) Tj ET
+0.120 0.180 0.280 rg
+50.00 582.00 124.00 16.00 re f
+BT /F2 7.5 Tf 0.500 0.850 1.000 rg 57.00 587.00 Td (GST Billing & UPI QR) Tj ET
+0.120 0.180 0.280 rg
+180.00 582.00 85.50 16.00 re f
+BT /F2 7.5 Tf 0.500 0.850 1.000 rg 187.00 587.00 Td (Pharmacy FEFO) Tj ET
+0.120 0.180 0.280 rg
+271.50 582.00 91.00 16.00 re f
+BT /F2 7.5 Tf 0.500 0.850 1.000 rg 278.50 587.00 Td (WhatsApp Cloud) Tj ET
+BT /F1 8.5 Tf 0.500 0.600 0.700 rg 50.00 545.00 Td (Official Documentation - Edition 2026.1) Tj ET
+BT /F2 11 Tf 0.060 0.100 0.180 rg 50.00 480.00 Td (EXECUTIVE DOCUMENT SUMMARY) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 50.00 464.00 Td (This manual serves as the definitive reference for doctors, clinic owners, receptionists, nursing staff,) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 50.00 451.50 Td (pharmacists, and billing accountants using ClinicOS AI. It outlines the end-to-end patient lifecycle,) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 50.00 439.00 Td (detailing data entry requirements, validation safeguards, role permissions, and zero-fabrication clinical) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 50.00 426.50 Td (integrations.) Tj ET
+0.060 0.100 0.180 rg
+42.00 385.00 510.00 16.00 re f
+BT /F2 8 Tf 1.000 1.000 1.000 rg 47.00 389.50 Td (Specification Attribute) Tj ET
+BT /F2 8 Tf 1.000 1.000 1.000 rg 217.00 389.50 Td (Platform Standard / Value) Tj ET
+0.880 0.900 0.930 RG 1.00 w
+0.970 0.980 0.990 rg
+42.00 369.00 510.00 16.00 re B
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 47.00 373.50 Td (Software Version) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 217.00 373.50 Td (ClinicOS AI v2.4 \(Enterprise Edition\)) Tj ET
+0.880 0.900 0.930 RG 1.00 w
+1.000 1.000 1.000 rg
+42.00 353.00 510.00 16.00 re B
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 47.00 357.50 Td (Target Environment) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 217.00 357.50 Td (Multi-tenant Cloud SaaS & Android Native Applet) Tj ET
+0.880 0.900 0.930 RG 1.00 w
+0.970 0.980 0.990 rg
+42.00 337.00 510.00 16.00 re B
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 47.00 341.50 Td (Country & Localization) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 217.00 341.50 Td (India \(INR Currency, Asia/Kolkata IST, English & Hindi Dual Support\)) Tj ET
+0.880 0.900 0.930 RG 1.00 w
+1.000 1.000 1.000 rg
+42.00 321.00 510.00 16.00 re B
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 47.00 325.50 Td (Regulatory Framework) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 217.00 325.50 Td (NMC Registered Medical Practitioner Regulations 2023 & CDSCO) Tj ET
+0.880 0.900 0.930 RG 1.00 w
+0.970 0.980 0.990 rg
+42.00 305.00 510.00 16.00 re B
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 47.00 309.50 Td (Clinical Coding) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 217.00 309.50 Td (Official WHO ICD-10-CM & FDI 32-Tooth Two-Digit Nomenclature) Tj ET
+0.880 0.900 0.930 RG 1.00 w
+1.000 1.000 1.000 rg
+42.00 289.00 510.00 16.00 re B
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 47.00 293.50 Td (Security & Privacy) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 217.00 293.50 Td (Zero-Trust Tenant Isolation, Role-Based Access Control, SHA-256 Audit Trail) Tj ET
+0.850 0.880 0.920 RG 1.00 w
+0.940 0.970 1.000 rg
+42.00 226.00 511.00 42.00 re B
+0.010 0.520 0.780 rg
+42.00 226.00 3.50 42.00 re f
+BT /F2 9 Tf 0.010 0.350 0.600 rg 54.00 257.00 Td (HOW TO USE THIS MANUAL) Tj ET
+BT /F1 8 Tf 0.150 0.200 0.250 rg 54.00 247.00 Td (Refer to Chapter 2 for the quick 6-step operational workflow. For specific screen procedures, consult) Tj ET
+BT /F1 8 Tf 0.150 0.200 0.250 rg 54.00 236.00 Td (Chapter 3. Role-specific checklists are available in Chapter 4 for immediate team training.) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Length 8170 >>
+stream
+0.820 0.860 0.920 rg
+42.00 808.00 511.00 0.75 re f
+BT /F2 7.5 Tf 0.250 0.350 0.500 rg 42.00 814.00 Td (ClinicOS AI  |  Universal Clinical SaaS Platform  -  Complete Operational Manual) Tj ET
+BT /F1 7.5 Tf 0.400 0.450 0.550 rg 443.00 814.00 Td (ISO 27001 / ABDM / NMC 2023) Tj ET
+0.820 0.860 0.920 rg
+42.00 42.00 511.00 0.75 re f
+BT /F2 8 Tf 0.300 0.350 0.450 rg 285.64 30.00 Td (Page 2) Tj ET
+BT /F1 7.5 Tf 0.500 0.550 0.600 rg 42.00 30.00 Td (Confidential  -  Strictly for Clinic Staff & Healthcare Teams) Tj ET
+BT /F1 7.5 Tf 0.500 0.550 0.600 rg 458.00 30.00 Td (ClinicOS AI Platform Manual) Tj ET
+0.060 0.090 0.160 rg
+42.00 765.00 511.00 34.00 re f
+0.060 0.720 0.850 rg
+42.00 765.00 4.00 34.00 re f
+BT /F2 8.5 Tf 0.200 0.750 0.900 rg 54.00 784.00 Td (CHAPTER 1) Tj ET
+BT /F2 12.5 Tf 1.000 1.000 1.000 rg 54.00 771.00 Td (SYSTEM OVERVIEW & CORE ARCHITECTURE) Tj ET
+0.010 0.520 0.780 rg
+42.00 750.00 3.00 14.00 re f
+BT /F2 11 Tf 0.060 0.100 0.180 rg 51.00 753.00 Td (1.1 Product Vision & Architecture) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 735.00 Td (ClinicOS AI is an enterprise-grade multi-tenant clinical operating system architected specifically for) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 722.50 Td (multi-specialty clinics in India. Unlike fragmented single-purpose tools, ClinicOS AI integrates the patient) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 710.00 Td (registry, live digital queue, AI-assisted consultation, NMC-compliant digital prescriptions, odontogram-based) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 697.50 Td (dental charting, GST/UPI billing, pharmacy FEFO inventory, and automated WhatsApp communication into a) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 685.00 Td (unified single-source-of-truth platform.) Tj ET
+0.010 0.520 0.780 rg
+42.00 666.50 3.00 14.00 re f
+BT /F2 11 Tf 0.060 0.100 0.180 rg 51.00 669.50 Td (1.2 The Five Architectural Pillars) Tj ET
+0.060 0.720 0.850 rg
+46.00 653.50 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 651.50 Td (1. Zero Clinical Fabrication: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 206.00 651.50 Td (Clinical data such as disease codes \(ICD-10\), drug formulations, and dosages) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 206.00 639.50 Td (are never hallucinated or randomly generated. Only verified medical) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 206.00 627.50 Td (repositories and clinician-approved inputs are committed to patient records.) Tj ET
+0.060 0.720 0.850 rg
+46.00 614.50 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 612.50 Td (2. Strict Multi-Tenant Isolation: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 226.00 612.50 Td (Every database record, consultation draft, invoice, and inventory item) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 226.00 600.50 Td (is partitioned by tenant ID \(e.g. Apex Multispecialty vs Apollo Dental\).) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 226.00 588.50 Td (Cross-tenant data leakage is strictly prohibited by security rules.) Tj ET
+0.060 0.720 0.850 rg
+46.00 575.50 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 573.50 Td (3. Role-Based Access Control \(RBAC\): ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 241.00 573.50 Td (The system enforces strict permission boundaries between Doctors,) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 241.00 561.50 Td (Receptionists, Accountants, Pharmacists, and Patients. Sensitive) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 241.00 549.50 Td (clinical records require clinical credentials.) Tj ET
+0.060 0.720 0.850 rg
+46.00 536.50 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 534.50 Td (4. Indian Clinical Defaults: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 201.00 534.50 Td (Built-in support for Indian Rupees \(INR\), Indian phone verification \(+91\),) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 201.00 522.50 Td (Indian Pharmacopoeia drug schedules, and bilingual Hindi/English terminology.) Tj ET
+0.060 0.720 0.850 rg
+46.00 509.50 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 507.50 Td (5. Complete Audit Trail: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 181.00 507.50 Td (Every check-in, prescription approval, and invoice generation is logged with) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 181.00 495.50 Td (timestamp, user ID, role, and client IP in an immutable ledger.) Tj ET
+0.060 0.090 0.160 rg
+42.00 440.50 511.00 34.00 re f
+0.060 0.720 0.850 rg
+42.00 440.50 4.00 34.00 re f
+BT /F2 8.5 Tf 0.200 0.750 0.900 rg 54.00 459.50 Td (CHAPTER 2) Tj ET
+BT /F2 12.5 Tf 1.000 1.000 1.000 rg 54.00 446.50 Td (MASTER CLINICAL WORKFLOW \(END-TO-END JOURNEY\)) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 428.50 Td (The typical patient journey through ClinicOS AI follows an automated 6-stage lifecycle designed to minimize) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 416.00 Td (repetitive typing and eliminate administrative bottlenecks:) Tj ET
+0.850 0.880 0.930 RG 1.00 w
+0.980 0.990 1.000 rg
+42.00 364.50 511.00 36.00 re B
+0.010 0.520 0.780 rg
+42.00 364.50 34.00 36.00 re f
+BT /F2 12 Tf 1.000 1.000 1.000 rg 51.00 378.50 Td (01) Tj ET
+BT /F2 9.5 Tf 0.060 0.100 0.180 rg 84.00 389.50 Td (Patient Registration & Digital UHID) Tj ET
+BT /F2 7.5 Tf 0.010 0.450 0.700 rg 84.00 379.50 Td (Role: Receptionist / Front Desk  |  Screen: Patients Tab) Tj ET
+BT /F1 7.5 Tf 0.300 0.350 0.400 rg 84.00 369.50 Td (Register new patient or search existing by phone/UHID. Log vitals, allergies, and emergency contact.) Tj ET
+0.850 0.880 0.930 RG 1.00 w
+0.980 0.990 1.000 rg
+42.00 322.50 511.00 36.00 re B
+0.010 0.520 0.780 rg
+42.00 322.50 34.00 36.00 re f
+BT /F2 12 Tf 1.000 1.000 1.000 rg 51.00 336.50 Td (02) Tj ET
+BT /F2 9.5 Tf 0.060 0.100 0.180 rg 84.00 347.50 Td (OPD Token Allocation & Slot Booking) Tj ET
+BT /F2 7.5 Tf 0.010 0.450 0.700 rg 84.00 337.50 Td (Role: Receptionist  |  Screen: Queue Tab) Tj ET
+BT /F1 7.5 Tf 0.300 0.350 0.400 rg 84.00 327.50 Td (Select doctor and specialty. Issue real-time digital token \(e.g. T-02\) and record chief complaints.) Tj ET
+0.850 0.880 0.930 RG 1.00 w
+0.980 0.990 1.000 rg
+42.00 280.50 511.00 36.00 re B
+0.010 0.520 0.780 rg
+42.00 280.50 34.00 36.00 re f
+BT /F2 12 Tf 1.000 1.000 1.000 rg 51.00 294.50 Td (03) Tj ET
+BT /F2 9.5 Tf 0.060 0.100 0.180 rg 84.00 305.50 Td (Waiting Room Check-In & Triage) Tj ET
+BT /F2 7.5 Tf 0.010 0.450 0.700 rg 84.00 295.50 Td (Role: Nurse / Receptionist  |  Screen: Queue Tab) Tj ET
+BT /F1 7.5 Tf 0.300 0.350 0.400 rg 84.00 285.50 Td (Mark patient as Checked-In upon physical arrival. Live status updates on Clinic Command Center.) Tj ET
+0.850 0.880 0.930 RG 1.00 w
+0.980 0.990 1.000 rg
+42.00 238.50 511.00 36.00 re B
+0.010 0.520 0.780 rg
+42.00 238.50 34.00 36.00 re f
+BT /F2 12 Tf 1.000 1.000 1.000 rg 51.00 252.50 Td (04) Tj ET
+BT /F2 9.5 Tf 0.060 0.100 0.180 rg 84.00 263.50 Td (Doctor Consultation & AI Voice EMR) Tj ET
+BT /F2 7.5 Tf 0.010 0.450 0.700 rg 84.00 253.50 Td (Role: Doctor \(MD/BDS\)  |  Screen: EMR Tab) Tj ET
+BT /F1 7.5 Tf 0.300 0.350 0.400 rg 84.00 243.50 Td (Review vitals, dictate clinical notes via voice AI, codify ICD-10, build prescription & digital sign.) Tj ET
+0.850 0.880 0.930 RG 1.00 w
+0.980 0.990 1.000 rg
+42.00 196.50 511.00 36.00 re B
+0.010 0.520 0.780 rg
+42.00 196.50 34.00 36.00 re f
+BT /F2 12 Tf 1.000 1.000 1.000 rg 51.00 210.50 Td (05) Tj ET
+BT /F2 9.5 Tf 0.060 0.100 0.180 rg 84.00 221.50 Td (Invoicing, Cash & Dynamic UPI QR) Tj ET
+BT /F2 7.5 Tf 0.010 0.450 0.700 rg 84.00 211.50 Td (Role: Accountant / Cashier  |  Screen: Billing Tab) Tj ET
+BT /F1 7.5 Tf 0.300 0.350 0.400 rg 84.00 201.50 Td (Automatic invoice generated from consultation. Collect cash or generate instant UPI QR code.) Tj ET
+0.850 0.880 0.930 RG 1.00 w
+0.980 0.990 1.000 rg
+42.00 154.50 511.00 36.00 re B
+0.010 0.520 0.780 rg
+42.00 154.50 34.00 36.00 re f
+BT /F2 12 Tf 1.000 1.000 1.000 rg 51.00 168.50 Td (06) Tj ET
+BT /F2 9.5 Tf 0.060 0.100 0.180 rg 84.00 179.50 Td (WhatsApp Recalls & Digital Rx Delivery) Tj ET
+BT /F2 7.5 Tf 0.010 0.450 0.700 rg 84.00 169.50 Td (Role: Automated Service  |  Screen: WhatsApp Tab) Tj ET
+BT /F1 7.5 Tf 0.300 0.350 0.400 rg 84.00 159.50 Td (Patient receives instant digital prescription link and PDF receipt on WhatsApp. 7-day recall logged.) Tj ET
+
+endstream
+endobj
+11 0 obj
+<< /Length 7014 >>
+stream
+0.820 0.860 0.920 rg
+42.00 808.00 511.00 0.75 re f
+BT /F2 7.5 Tf 0.250 0.350 0.500 rg 42.00 814.00 Td (ClinicOS AI  |  Universal Clinical SaaS Platform  -  Complete Operational Manual) Tj ET
+BT /F1 7.5 Tf 0.400 0.450 0.550 rg 443.00 814.00 Td (ISO 27001 / ABDM / NMC 2023) Tj ET
+0.820 0.860 0.920 rg
+42.00 42.00 511.00 0.75 re f
+BT /F2 8 Tf 0.300 0.350 0.450 rg 285.64 30.00 Td (Page 3) Tj ET
+BT /F1 7.5 Tf 0.500 0.550 0.600 rg 42.00 30.00 Td (Confidential  -  Strictly for Clinic Staff & Healthcare Teams) Tj ET
+BT /F1 7.5 Tf 0.500 0.550 0.600 rg 458.00 30.00 Td (ClinicOS AI Platform Manual) Tj ET
+0.060 0.090 0.160 rg
+42.00 765.00 511.00 34.00 re f
+0.060 0.720 0.850 rg
+42.00 765.00 4.00 34.00 re f
+BT /F2 8.5 Tf 0.200 0.750 0.900 rg 54.00 784.00 Td (CHAPTER 3) Tj ET
+BT /F2 12.5 Tf 1.000 1.000 1.000 rg 54.00 771.00 Td (FEATURE-BY-FEATURE OPERATIONAL SPECIFICATION) Tj ET
+0.010 0.520 0.780 rg
+42.00 750.00 3.00 14.00 re f
+BT /F2 11 Tf 0.060 0.100 0.180 rg 51.00 753.00 Td (3.1 Module 1: Home Command Center & Dashboard) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 735.00 Td (The Home Dashboard acts as the clinic's nerve center. It provides an immediate real-time snapshot answering) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 722.50 Td ('what is happening in the clinic right now?') Tj ET
+0.060 0.720 0.850 rg
+46.00 709.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 707.00 Td (Hero OPD Metrics Banner: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 181.00 707.00 Td (Displays 4 live KPIs: Waiting Patients \(active queue\), In-Cabin Consultation count,) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 181.00 695.00 Td (Today's Gross Collections \(INR\), and Total Registered Patients.) Tj ET
+0.060 0.720 0.850 rg
+46.00 682.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 680.00 Td (Live Cabin Spotlight Card: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 191.00 680.00 Td (Shows the patient currently inside the doctor's cabin, their vitals, age,) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 191.00 668.00 Td (gender, and chief complaints. Includes a 1-tap 'Open AI Consultation & EMR') Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 191.00 656.00 Td (button.) Tj ET
+0.060 0.720 0.850 rg
+46.00 643.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 641.00 Td (Token Calling Strip: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 161.00 641.00 Td (Displays tokens T-01 through T-06. Color-coded: Blue \(Next\), Green \(In Cabin\), Grey) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 161.00 629.00 Td (\(Upcoming\). Clicking any token lets the operator check in or call the patient.) Tj ET
+0.060 0.720 0.850 rg
+46.00 616.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 614.00 Td (Workflow Quick Hub: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 156.00 614.00 Td (Direct navigation tiles for Appointments, EMR, Dental Odontogram, Billing, WhatsApp, and) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 156.00 602.00 Td (Pharmacy Stock.) Tj ET
+0.010 0.520 0.780 rg
+42.00 574.00 3.00 14.00 re f
+BT /F2 11 Tf 0.060 0.100 0.180 rg 51.00 577.00 Td (3.2 Module 2: Patient Registration & Digital UHID Registry) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 559.00 Td (Located in the 'Patients' bottom navigation tab. Every patient receives a unique Universal Health Identifier) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 546.50 Td (\(UHID\) formatted as APX-YYYY-NNNN.) Tj ET
+BT /F2 9.5 Tf 0.010 0.350 0.600 rg 42.00 531.00 Td (Step-by-Step Patient Registration:) Tj ET
+0.060 0.720 0.850 rg
+46.00 519.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 517.00 Td (Step 1: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 96.00 517.00 Td (Tap the '+ New Patient' button located at the bottom-right of the Patients screen.) Tj ET
+0.060 0.720 0.850 rg
+46.00 504.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 502.00 Td (Step 2: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 96.00 502.00 Td (Enter Full Name, Age, Gender, and 10-digit Mobile Number.) Tj ET
+0.060 0.720 0.850 rg
+46.00 489.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 487.00 Td (Step 3 \(Critical\): ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 151.00 487.00 Td (Specify Blood Group and Known Allergies \(e.g. Penicillin, Sulfa, NSAIDs\). If allergies) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 151.00 475.00 Td (are recorded, a persistent red safety badge will alert the doctor on all subsequent) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 151.00 463.00 Td (visits.) Tj ET
+0.060 0.720 0.850 rg
+46.00 450.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 448.00 Td (Step 4: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 96.00 448.00 Td (Record Emergency Contact Name/Phone and existing Chronic Conditions \(e.g. Type 2 Diabetes,) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 96.00 436.00 Td (Hypertension\).) Tj ET
+0.060 0.720 0.850 rg
+46.00 423.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 421.00 Td (Step 5: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 96.00 421.00 Td (Click 'Register Patient'. The record persists in the cloud database with full audit logging.) Tj ET
+0.010 0.520 0.780 rg
+42.00 393.00 3.00 14.00 re f
+BT /F2 11 Tf 0.060 0.100 0.180 rg 51.00 396.00 Td (3.3 Module 3: OPD Appointments & Live Token Queue) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 378.00 Td (Located in the 'Queue' bottom navigation tab. Provides conflict-free appointment scheduling and digital) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 365.50 Td (token dispatch.) Tj ET
+0.060 0.720 0.850 rg
+46.00 352.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 350.00 Td (Booking a Slot: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 136.00 350.00 Td (Tap '+ Book Slot'. Select registered patient from dropdown, select target doctor, choose) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 136.00 338.00 Td (appointment date, time slot \(e.g. 02:00 PM\), and enter chief complaint.) Tj ET
+0.060 0.720 0.850 rg
+46.00 325.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 323.00 Td (Conflict Prevention: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 161.00 323.00 Td (The engine automatically verifies if the doctor is already booked for the selected slot) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 161.00 311.00 Td (and alerts the receptionist if a collision occurs.) Tj ET
+0.060 0.720 0.850 rg
+46.00 298.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 296.00 Td (Check-In Action: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 141.00 296.00 Td (When the patient reaches the clinic, tap 'Check-In'. The token status transitions to Active) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 141.00 284.00 Td (Queue \(Amber\).) Tj ET
+0.060 0.720 0.850 rg
+46.00 271.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 269.00 Td (Call In Action: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 136.00 269.00 Td (When the doctor is ready, tap 'Call In'. This transitions the token to In Cabin \(Green\) and) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 136.00 257.00 Td (immediately loads the patient's record into the Doctor EMR tab.) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Length 6553 >>
+stream
+0.820 0.860 0.920 rg
+42.00 808.00 511.00 0.75 re f
+BT /F2 7.5 Tf 0.250 0.350 0.500 rg 42.00 814.00 Td (ClinicOS AI  |  Universal Clinical SaaS Platform  -  Complete Operational Manual) Tj ET
+BT /F1 7.5 Tf 0.400 0.450 0.550 rg 443.00 814.00 Td (ISO 27001 / ABDM / NMC 2023) Tj ET
+0.820 0.860 0.920 rg
+42.00 42.00 511.00 0.75 re f
+BT /F2 8 Tf 0.300 0.350 0.450 rg 285.64 30.00 Td (Page 4) Tj ET
+BT /F1 7.5 Tf 0.500 0.550 0.600 rg 42.00 30.00 Td (Confidential  -  Strictly for Clinic Staff & Healthcare Teams) Tj ET
+BT /F1 7.5 Tf 0.500 0.550 0.600 rg 458.00 30.00 Td (ClinicOS AI Platform Manual) Tj ET
+0.010 0.520 0.780 rg
+42.00 792.00 3.00 14.00 re f
+BT /F2 11 Tf 0.060 0.100 0.180 rg 51.00 795.00 Td (3.4 Module 4: AI-Powered Consultation & EMR \(4-Step Stepper\)) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 777.00 Td (Located in the 'EMR' bottom navigation tab. The consultation workflow is engineered into 4 clean, sequential) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 764.50 Td (steps to ensure high clinical accuracy and zero missing data.) Tj ET
+BT /F2 9.5 Tf 0.010 0.350 0.600 rg 42.00 749.00 Td (The 4-Step Consultation Stepper Breakdown:) Tj ET
+0.060 0.720 0.850 rg
+46.00 737.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 735.00 Td (Tab 1 - Vitals & History: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 186.00 735.00 Td (Input Blood Pressure \(mmHg\), Pulse Rate \(bpm\), SpO2 \(%\), Temperature \(deg F\), and) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 186.00 723.00 Td (Weight \(kg\). The system automatically computes BMI. Tap 'Reuse Past History' to) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 186.00 711.00 Td (pull forward previous chronic illnesses, active medications, and family history in) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 186.00 699.00 Td (one click.) Tj ET
+0.060 0.720 0.850 rg
+46.00 686.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 684.00 Td (Tab 2 - AI Voice Notes & SOAP: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 211.00 684.00 Td (Tap 'Start Voice Dictation' to dictate clinical observations. The built-in) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 211.00 672.00 Td (AI parser classifies speech into Subjective \(symptoms\), Objective \(physical) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 211.00 660.00 Td (findings\), Assessment \(differential diagnosis\), and Plan \(investigations\).) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 211.00 648.00 Td (Search the official ICD-10 library to attach standardized disease codes \(e.g.) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 211.00 636.00 Td (E11.9 for Type 2 Diabetes\).) Tj ET
+0.060 0.720 0.850 rg
+46.00 623.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 621.00 Td (Tab 3 - Prescriptions \(Rx Builder\): ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 236.00 621.00 Td (Add medications using verified Indian formulary presets \(Dolo 650,) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 236.00 609.00 Td (Augmentin 625, Pan 40, Allegra 120, etc.\). Specify dosage, frequency) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 236.00 597.00 Td (\(1-0-1, 1-0-0\), duration \(days\), and food timing \(Before/After Food\).) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 236.00 585.00 Td (Contraindication Engine: Automatically flags in red if a prescribed) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 236.00 573.00 Td (drug clashes with the patient's recorded allergies.) Tj ET
+0.060 0.720 0.850 rg
+46.00 560.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 558.00 Td (Tab 4 - Sign & Rx \(NMC 2023 Attestation\): ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 266.00 558.00 Td (Review the complete summary. The doctor must check the) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 266.00 546.00 Td (mandatory attestation: 'I Dr. [Name], MD hereby attest this) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 266.00 534.00 Td (clinical prescription in accordance with NMC 2023 regulations.') Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 266.00 522.00 Td (Click 'Approve & Issue Prescription'. Generates digital) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 266.00 510.00 Td (signature, cryptographic verification hash, QR code, and) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 266.00 498.00 Td (triggers automatic billing.) Tj ET
+0.010 0.520 0.780 rg
+42.00 470.00 3.00 14.00 re f
+BT /F2 11 Tf 0.060 0.100 0.180 rg 51.00 473.00 Td (3.5 Module 5: Dental Odontogram & Treatment Planning) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 455.00 Td (Accessible via the Tools menu \('Dental Odontogram'\). Designed for dentists and oral surgeons using the) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 442.50 Td (international FDI Two-Digit tooth numbering system.) Tj ET
+0.060 0.720 0.850 rg
+46.00 429.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 427.00 Td (FDI Quadrants: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 131.00 427.00 Td (Upper Right \(Teeth 11-18\), Upper Left \(Teeth 21-28\), Lower Left \(Teeth 31-38\), Lower Right) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 131.00 415.00 Td (\(Teeth 41-48\). Primary dentition supported.) Tj ET
+0.060 0.720 0.850 rg
+46.00 402.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 400.00 Td (5-Surface Charting: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 156.00 400.00 Td (Select any individual tooth to inspect its Occlusal, Mesial, Distal, Buccal, and Lingual) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 156.00 388.00 Td (surfaces.) Tj ET
+0.060 0.720 0.850 rg
+46.00 375.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 373.00 Td (Clinical Conditions: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 161.00 373.00 Td (Tag teeth with Sound, Caries/Cavity, Existing Restoration, Missing, Crown/Bridge, Root) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 161.00 361.00 Td (Canal \(RCT\), Extraction Indicated, or Dental Implant.) Tj ET
+0.060 0.720 0.850 rg
+46.00 348.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 346.00 Td (Treatment Plan & Costing: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 186.00 346.00 Td (Add planned procedures with standardized Indian dental pricing \(e.g. Root Canal) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 186.00 334.00 Td (Treatment: INR 3,500; Zirconia Crown: INR 6,000; Scaling & Polishing: INR 1,200\).) Tj ET
+0.060 0.720 0.850 rg
+46.00 321.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 319.00 Td (Sync to Billing: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 141.00 319.00 Td (One-click 'Add to Patient Invoice' automatically transfers planned or completed dental) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 141.00 307.00 Td (procedures into the cashier's billing screen.) Tj ET
+
+endstream
+endobj
+13 0 obj
+<< /Length 5373 >>
+stream
+0.820 0.860 0.920 rg
+42.00 808.00 511.00 0.75 re f
+BT /F2 7.5 Tf 0.250 0.350 0.500 rg 42.00 814.00 Td (ClinicOS AI  |  Universal Clinical SaaS Platform  -  Complete Operational Manual) Tj ET
+BT /F1 7.5 Tf 0.400 0.450 0.550 rg 443.00 814.00 Td (ISO 27001 / ABDM / NMC 2023) Tj ET
+0.820 0.860 0.920 rg
+42.00 42.00 511.00 0.75 re f
+BT /F2 8 Tf 0.300 0.350 0.450 rg 285.64 30.00 Td (Page 5) Tj ET
+BT /F1 7.5 Tf 0.500 0.550 0.600 rg 42.00 30.00 Td (Confidential  -  Strictly for Clinic Staff & Healthcare Teams) Tj ET
+BT /F1 7.5 Tf 0.500 0.550 0.600 rg 458.00 30.00 Td (ClinicOS AI Platform Manual) Tj ET
+0.010 0.520 0.780 rg
+42.00 792.00 3.00 14.00 re f
+BT /F2 11 Tf 0.060 0.100 0.180 rg 51.00 795.00 Td (3.6 Module 6: Billing, Invoices & Digital UPI Payments) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 777.00 Td (Located in the 'Billing' bottom navigation tab. Provides end-to-end revenue management, GST-compliant) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 764.50 Td (invoicing, and digital reconciliation.) Tj ET
+0.060 0.720 0.850 rg
+46.00 751.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 749.00 Td (Automatic Invoicing: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 161.00 749.00 Td (Upon prescription sign-off or dental procedure completion, an itemized invoice \(e.g.) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 161.00 737.00 Td (INV-2026-0041\) is generated instantly, preventing missed billings.) Tj ET
+0.060 0.720 0.850 rg
+46.00 724.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 722.00 Td (GST Tax Engine: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 136.00 722.00 Td (Automatically handles Indian tax rules: Healthcare medical consultations are exempt \(0% GST\),) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 136.00 710.00 Td (while dispensed goods and cosmetics apply statutory CGST \(9%\) + SGST \(9%\).) Tj ET
+0.060 0.720 0.850 rg
+46.00 697.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 695.00 Td (Payment Collection Modes: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 186.00 695.00 Td (Cash, UPI QR Code, Debit/Credit Card, and Net Banking. When UPI is selected, the) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 186.00 683.00 Td (app generates a dynamic UPI QR code containing the clinic's VPA and exact invoice) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 186.00 671.00 Td (payable amount.) Tj ET
+0.060 0.720 0.850 rg
+46.00 658.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 656.00 Td (Digital Receipts: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 146.00 656.00 Td (Generates branded print receipts and provides a 1-tap 'Share WhatsApp Receipt' link.) Tj ET
+0.010 0.520 0.780 rg
+42.00 628.00 3.00 14.00 re f
+BT /F2 11 Tf 0.060 0.100 0.180 rg 51.00 631.00 Td (3.7 Module 7: Pharmacy Inventory & FEFO Stock Management) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 613.00 Td (Accessible via Tools \('Pharmacy Inventory'\). Tracks medical supplies, injectables, and consumables.) Tj ET
+0.060 0.720 0.850 rg
+46.00 599.50 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 597.50 Td (FEFO Rule \(First Expiry, First Out\): ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 241.00 597.50 Td (Ensures medicines closest to expiration are dispensed first,) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 241.00 585.50 Td (preventing financial losses and expired drug administration.) Tj ET
+0.060 0.720 0.850 rg
+46.00 572.50 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 570.50 Td (Batch & Expiry Tracking: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 181.00 570.50 Td (Every drug entry contains Manufacturer, Batch Number, Pack Size, Unit MRP, Reorder) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 181.00 558.50 Td (Level, and Expiry Date.) Tj ET
+0.060 0.720 0.850 rg
+46.00 545.50 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 543.50 Td (Automated Low Stock Warnings: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 206.00 543.50 Td (Items dropping below their minimum threshold \(e.g. Paracetamol < 50 strips\)) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 206.00 531.50 Td (are flagged with amber alerts on the dashboard.) Tj ET
+0.010 0.520 0.780 rg
+42.00 503.50 3.00 14.00 re f
+BT /F2 11 Tf 0.060 0.100 0.180 rg 51.00 506.50 Td (3.8 Module 8: WhatsApp Cloud Automation & Recalls) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 488.50 Td (Accessible via Tools \('WhatsApp Recalls'\). Enables automated bidirectional patient communication.) Tj ET
+0.060 0.720 0.850 rg
+46.00 475.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 473.00 Td (Dual Mode Engine: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 146.00 473.00 Td (1. Meta WhatsApp Cloud API \(automated backend webhook delivery using pre-approved HSM) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 146.00 461.00 Td (templates\). 2. 1-Tap Click-to-Chat \(free fallback opening patient WhatsApp chat with) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 146.00 449.00 Td (pre-filled message\).) Tj ET
+0.060 0.720 0.850 rg
+46.00 436.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 434.00 Td (Standard Automation Triggers: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 206.00 434.00 Td (Appointment Confirmation \(with token number\), Live Turn Notification \('Your) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 206.00 422.00 Td (turn is in 5 mins'\), Prescription PDF Download Link, and 7-Day Follow-Up) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 206.00 410.00 Td (Health Recall.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Length 8700 >>
+stream
+0.820 0.860 0.920 rg
+42.00 808.00 511.00 0.75 re f
+BT /F2 7.5 Tf 0.250 0.350 0.500 rg 42.00 814.00 Td (ClinicOS AI  |  Universal Clinical SaaS Platform  -  Complete Operational Manual) Tj ET
+BT /F1 7.5 Tf 0.400 0.450 0.550 rg 443.00 814.00 Td (ISO 27001 / ABDM / NMC 2023) Tj ET
+0.820 0.860 0.920 rg
+42.00 42.00 511.00 0.75 re f
+BT /F2 8 Tf 0.300 0.350 0.450 rg 285.64 30.00 Td (Page 6) Tj ET
+BT /F1 7.5 Tf 0.500 0.550 0.600 rg 42.00 30.00 Td (Confidential  -  Strictly for Clinic Staff & Healthcare Teams) Tj ET
+BT /F1 7.5 Tf 0.500 0.550 0.600 rg 458.00 30.00 Td (ClinicOS AI Platform Manual) Tj ET
+0.060 0.090 0.160 rg
+42.00 765.00 511.00 34.00 re f
+0.060 0.720 0.850 rg
+42.00 765.00 4.00 34.00 re f
+BT /F2 8.5 Tf 0.200 0.750 0.900 rg 54.00 784.00 Td (CHAPTER 4) Tj ET
+BT /F2 12.5 Tf 1.000 1.000 1.000 rg 54.00 771.00 Td (ROLE-BASED USER MATRIX & RESPONSIBILITIES) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 753.00 Td (ClinicOS AI enforces separation of duties to maintain data integrity and regulatory compliance. Staff) Tj ET
+BT /F1 9 Tf 0.150 0.200 0.250 rg 42.00 740.50 Td (members access only features permitted for their role:) Tj ET
+0.060 0.100 0.180 rg
+42.00 709.00 510.00 16.00 re f
+BT /F2 8 Tf 1.000 1.000 1.000 rg 47.00 713.50 Td (Role Name) Tj ET
+BT /F2 8 Tf 1.000 1.000 1.000 rg 137.00 713.50 Td (Daily Screen Focus) Tj ET
+BT /F2 8 Tf 1.000 1.000 1.000 rg 247.00 713.50 Td (Permitted Actions) Tj ET
+BT /F2 8 Tf 1.000 1.000 1.000 rg 407.00 713.50 Td (Restricted Actions) Tj ET
+0.880 0.900 0.930 RG 1.00 w
+0.970 0.980 0.990 rg
+42.00 693.00 510.00 16.00 re B
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 47.00 697.50 Td (Doctor \(MD/BDS\)) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 137.00 697.50 Td (EMR, Odontogram, Rx) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 247.00 697.50 Td (Full clinical review, SOAP, Prescribe, Sign) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 407.00 697.50 Td (Cannot edit past tenant billing settings) Tj ET
+0.880 0.900 0.930 RG 1.00 w
+1.000 1.000 1.000 rg
+42.00 677.00 510.00 16.00 re B
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 47.00 681.50 Td (Receptionist) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 137.00 681.50 Td (Queue, Patients, WhatsApp) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 247.00 681.50 Td (Register patients, Book slots, Call tokens) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 407.00 681.50 Td (Cannot alter drug dosages or sign Rx) Tj ET
+0.880 0.900 0.930 RG 1.00 w
+0.970 0.980 0.990 rg
+42.00 661.00 510.00 16.00 re B
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 47.00 665.50 Td (Accountant) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 137.00 665.50 Td (Billing, Invoices, Cash) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 247.00 665.50 Td (Collect cash/UPI, Issue tax invoices, Refund) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 407.00 665.50 Td (Cannot view private clinical diagnostic notes) Tj ET
+0.880 0.900 0.930 RG 1.00 w
+1.000 1.000 1.000 rg
+42.00 645.00 510.00 16.00 re B
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 47.00 649.50 Td (Pharmacist) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 137.00 649.50 Td (Pharmacy Stock, Rx Dispense) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 247.00 649.50 Td (Dispense medicines, Update stock batches) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 407.00 649.50 Td (Cannot create new patient clinical diagnoses) Tj ET
+0.880 0.900 0.930 RG 1.00 w
+0.970 0.980 0.990 rg
+42.00 629.00 510.00 16.00 re B
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 47.00 633.50 Td (Clinic Owner) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 137.00 633.50 Td (Settings, Audit, Analytics) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 247.00 633.50 Td (Manage doctors, View revenue, Switch tenants) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 407.00 633.50 Td (Full administrative access across all modules) Tj ET
+0.880 0.900 0.930 RG 1.00 w
+1.000 1.000 1.000 rg
+42.00 613.00 510.00 16.00 re B
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 47.00 617.50 Td (Patient) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 137.00 617.50 Td (Patient Self Portal) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 247.00 617.50 Td (View own prescriptions, Book slots, View bills) Tj ET
+BT /F1 7.5 Tf 0.150 0.200 0.250 rg 407.00 617.50 Td (Strictly zero access to other patients' records) Tj ET
+0.060 0.090 0.160 rg
+42.00 562.00 511.00 34.00 re f
+0.060 0.720 0.850 rg
+42.00 562.00 4.00 34.00 re f
+BT /F2 8.5 Tf 0.200 0.750 0.900 rg 54.00 581.00 Td (CHAPTER 5) Tj ET
+BT /F2 12.5 Tf 1.000 1.000 1.000 rg 54.00 568.00 Td (TROUBLESHOOTING & FREQUENTLY ASKED QUESTIONS \(FAQ\)) Tj ET
+0.060 0.720 0.850 rg
+46.00 552.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 550.00 Td (Q1: Screen was previously cut off or content was hidden. Is it resolved?: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 426.00 550.00 Td (Yes. The UI was completely) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 426.00 538.00 Td (overhauled by removing) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 426.00 526.00 Td (nested Scaffolds, applying) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 426.00 514.00 Td (Android edge-to-edge window) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 426.00 502.00 Td (insets, and organizing tabs) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 426.00 490.00 Td (into an intuitive) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 426.00 478.00 Td (5-destination bottom) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 426.00 466.00 Td (navigation bar.) Tj ET
+0.060 0.720 0.850 rg
+46.00 453.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 451.00 Td (Q2: How do I switch between different clinic branches or specialties?: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 411.00 451.00 Td (Go to Clinic Settings >) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 411.00 439.00 Td ('Multi-Tenant SaaS Isolation) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 411.00 427.00 Td (Test'. You can toggle between) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 411.00 415.00 Td ('Apex Multispecialty Clinic') Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 411.00 403.00 Td (\(General/Physician\) and 'Apollo) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 411.00 391.00 Td (Dental & Maxillofacial Centre') Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 411.00 379.00 Td (with full tenant data) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 411.00 367.00 Td (segregation.) Tj ET
+0.060 0.720 0.850 rg
+46.00 354.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 352.00 Td (Q3: Can I test different staff roles without logging out?: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 351.00 352.00 Td (Yes. Tap the Role Switcher pill in the) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 351.00 340.00 Td (top-right corner of the app bar. You can) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 351.00 328.00 Td (instantly simulate the interface as Doctor,) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 351.00 316.00 Td (Receptionist, Accountant, Clinic Owner, or) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 351.00 304.00 Td (Patient.) Tj ET
+0.060 0.720 0.850 rg
+46.00 291.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 289.00 Td (Q4: How do I print an A4 Prescription on clinic letterhead?: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 361.00 289.00 Td (Navigate to Tools > 'Prescriptions &) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 361.00 277.00 Td (Print'. Select the patient's prescription) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 361.00 265.00 Td (from the history list, and tap 'Print) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 361.00 253.00 Td (Prescription' or 'Export PDF'. The system) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 361.00 241.00 Td (applies clinic branding, doctor) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 361.00 229.00 Td (registration number, and cryptographic QR) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 361.00 217.00 Td (code.) Tj ET
+0.060 0.720 0.850 rg
+46.00 204.00 3.50 3.50 re f
+BT /F2 8.5 Tf 0.060 0.100 0.180 rg 56.00 202.00 Td (Q5: Are external services like WhatsApp Cloud or WHO API connected?: ) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 401.00 202.00 Td (The app comes pre-bundled with) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 401.00 190.00 Td (offline verified databases) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 401.00 178.00 Td (\(ICD-10, FDI Dental, Indian) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 401.00 166.00 Td (Pharmacopoeia, Click-to-Chat) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 401.00 154.00 Td (WhatsApp\). For live production) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 401.00 142.00 Td (WhatsApp Cloud or ABDM gateway,) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 401.00 130.00 Td (add your credentials in Clinic) Tj ET
+BT /F1 8.5 Tf 0.200 0.250 0.300 rg 401.00 118.00 Td (Settings.) Tj ET
+0.700 0.800 0.950 RG 1.00 w
+0.940 0.970 1.000 rg
+42.00 58.00 511.00 25.00 re B
+BT /F2 9 Tf 0.010 0.350 0.600 rg 132.00 67.00 Td (END OF OFFICIAL OPERATIONAL MANUAL  -  CLINICOS AI) Tj ET
+
+endstream
+endobj
+15 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+16 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+17 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000145 00000 n 
+0000000300 00000 n 
+0000000456 00000 n 
+0000000612 00000 n 
+0000000768 00000 n 
+0000000924 00000 n 
+0000001080 00000 n 
+0000005744 00000 n 
+0000013967 00000 n 
+0000021034 00000 n 
+0000027640 00000 n 
+0000033066 00000 n 
+0000041819 00000 n 
+0000041890 00000 n 
+0000041966 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+42045
+%%EOF
