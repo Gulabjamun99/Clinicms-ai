@@ -1,7 +1,7 @@
 {
   "firestore": [
     {
-      "database": "ai-studio-android-clinicos-5578eb1e-a25a-472d-89e4-1832e770eca3",
+      "database": "(default)",
       "rules": "firestore.rules"
     }
   ],

@@ -12,8 +12,7 @@ app.use(
 );
 
 const FIRESTORE_DATABASE_ID =
-  process.env.FIRESTORE_DATABASE_ID ||
-  "ai-studio-android-clinicos-5578eb1e-a25a-472d-89e4-1832e770eca3";
+  process.env.FIRESTORE_DATABASE_ID || "(default)";
 // Only a single platform verify token is needed to register this webhook URL on Meta App Dashboard.
 // NO clinic phone numbers or tokens need to be hardcoded on the SaaS vendor's server!
 const WHATSAPP_VERIFY_TOKEN = process.env.WHATSAPP_WEBHOOK_VERIFY_TOKEN;

@@ -10,17 +10,16 @@ import {
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyDgfpEnYy39YKx0vz5W72TJJHeeMKENYbk",
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "gen-lang-client-0455464044.firebaseapp.com",
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "gen-lang-client-0455464044",
-  storageBucket: "gen-lang-client-0455464044.firebasestorage.app",
-  messagingSenderId: "192412722556",
-  appId: "1:192412722556:android:17a162f5c9cdb628d630f9",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyBtKCiimBOBEdFP8PggIjsU_2zKDgwQS4E",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "clinicms-ai.firebaseapp.com",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "clinicms-ai",
+  storageBucket: "clinicms-ai.firebasestorage.app",
+  messagingSenderId: "1030845476234",
+  appId: "1:1030845476234:web:363c5beca355532c41ac73",
 };
 
 const databaseId =
-  import.meta.env.VITE_FIRESTORE_DATABASE_ID ||
-  "ai-studio-android-clinicos-5578eb1e-a25a-472d-89e4-1832e770eca3";
+  import.meta.env.VITE_FIRESTORE_DATABASE_ID || "(default)";
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
