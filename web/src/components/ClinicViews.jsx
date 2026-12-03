@@ -196,36 +196,53 @@ export function PatientsView({ patients, doctors, onAddPatient, onSelectPatient 
   );
 }
 
+const OPD_SLOTS = [
+  "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
+  "12:00 PM", "12:30 PM", "01:00 PM", "01:30 PM", "04:00 PM", "04:30 PM",
+  "05:00 PM", "05:30 PM", "06:00 PM", "06:30 PM", "07:00 PM", "07:30 PM",
+  "08:00 PM", "08:30 PM", "Walk-In Now",
+];
+
 export function QueueView({ appointments, patients, doctors, onCreateAppointment, onUpdateStatus }) {
   const [patientId, setPatientId] = useState("");
   const [doctorId, setDoctorId] = useState("");
+  const [dateInput, setDateInput] = useState(() => new Date().toISOString().slice(0, 10));
   const [timeSlot, setTimeSlot] = useState("10:30 AM");
+  const [customTime, setCustomTime] = useState("");
 
   async function handleBook(e) {
     e.preventDefault();
     const pat = patients.find((p) => p.id === patientId) || patients[0];
     if (!pat) return;
     const doc = doctors.find((d) => d.id === doctorId) || doctors[0];
-    await onCreateAppointment(pat, doc, timeSlot);
+    const [yyyy, mm, dd] = dateInput.split("-");
+    const formattedDate = dd && mm && yyyy ? `${dd}/${mm}/${yyyy}` : new Date().toLocaleDateString("en-GB");
+    const chosenSlot = customTime.trim() || (timeSlot === "Walk-In Now"
+      ? new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true }).toUpperCase()
+      : timeSlot);
+    await onCreateAppointment(pat, doc, chosenSlot, formattedDate);
+    setCustomTime("");
   }
 
   return (
     <div className="space-y-4">
-      <form onSubmit={handleBook} className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap gap-3 items-center">
-        <select value={patientId} onChange={(e) => setPatientId(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-sm flex-1 min-w-[180px]">
+      <form onSubmit={handleBook} className="bg-white rounded-2xl border border-slate-200 p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
+        <select value={patientId} onChange={(e) => setPatientId(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-sm">
           <option value="">Select Patient...</option>
           {patients.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.uhid})</option>)}
         </select>
-        <select value={doctorId} onChange={(e) => setDoctorId(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-sm min-w-[160px]">
+        <select value={doctorId} onChange={(e) => setDoctorId(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-sm">
           <option value="">Primary / First Doctor</option>
           {doctors.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
         </select>
-        <select value={timeSlot} onChange={(e) => setTimeSlot(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-sm">
-          {["10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM", "05:00 PM", "05:30 PM"].map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-        <button type="submit" className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
+        <input type="date" value={dateInput} onChange={(e) => setDateInput(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        <div className="flex gap-1.5">
+          <select value={timeSlot} onChange={(e) => setTimeSlot(e.target.value)} className="flex-1 px-2.5 py-2 rounded-xl border border-slate-200 text-xs">
+            {OPD_SLOTS.map((s) => <option key={s}>{s}</option>)}
+          </select>
+          <input placeholder="Custom" value={customTime} onChange={(e) => setCustomTime(e.target.value)} className="w-20 px-2 py-2 rounded-xl border border-slate-200 text-xs" />
+        </div>
+        <button type="submit" className="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
           + Issue Token
         </button>
       </form>
@@ -264,13 +281,17 @@ export function QueueView({ appointments, patients, doctors, onCreateAppointment
 }
 
 export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, onCreateRx }) {
-  const activeDoc = doctors[0] || {
-    id: "doc_1",
-    name: "Dr. Clinic Physician",
-    qualification: "MBBS, MD",
-    specialization: tenant.clinicProfile || "General Medicine",
-    councilRegistrationNo: "REG-PENDING",
-  };
+  const [selectedDoctorId, setSelectedDoctorId] = useState("");
+  const activeDoc =
+    doctors.find((d) => d.id === selectedDoctorId) ||
+    doctors[0] || {
+      id: "doc_1",
+      name: "Dr. Clinic Physician",
+      qualification: "MBBS, MD",
+      specialization: tenant.clinicProfile || "General Medicine",
+      councilRegistrationNo: "REG-PENDING",
+      opdTimings: "",
+    };
 
   const [vitals, setVitals] = useState({ bp: "120/80", pulse: "76", temp: "98.6", weight: "" });
   const [complaints, setComplaints] = useState("");
@@ -350,6 +371,25 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
           <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800">
             {selectedPatient ? `${selectedPatient.name} (${selectedPatient.uhid})` : "Select a patient first"}
           </span>
+        </div>
+
+        <div>
+          <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Consulting Doctor (Stamp Pad Header)</label>
+          <select
+            value={selectedDoctorId || activeDoc.id}
+            onChange={(e) => setSelectedDoctorId(e.target.value)}
+            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-900"
+          >
+            {doctors.length ? (
+              doctors.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.name} ({d.qualification || "MBBS"} • {d.councilRegistrationNo || "REG"})
+                </option>
+              ))
+            ) : (
+              <option value="doc_1">{activeDoc.name} (Add doctors in Setup & RBAC)</option>
+            )}
+          </select>
         </div>
 
         <div>
@@ -474,6 +514,7 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
             <div className="text-right">
               <div className="text-sm font-extrabold text-teal-300">{savedPreview?.doctorName || activeDoc.name}</div>
               <div className="text-[11px] text-slate-200">{activeDoc.qualification || "MBBS, MD"} • {activeDoc.specialization || "Physician"}</div>
+              {activeDoc.opdTimings && <div className="text-[10px] text-slate-300 mt-0.5">OPD: {activeDoc.opdTimings}</div>}
               <div className="inline-block mt-1 px-2 py-0.5 rounded bg-white/10 text-[10px] font-mono text-slate-200">
                 Reg. No: {savedPreview?.doctorCouncilRegNo || activeDoc.councilRegistrationNo || "REG-001"}
               </div>
@@ -485,7 +526,7 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
               <div><span className="text-slate-400 block text-[10px] uppercase">Patient</span><span className="font-bold text-slate-900">{displayPatientName}</span></div>
               <div><span className="text-slate-400 block text-[10px] uppercase">UHID</span><span className="font-mono font-bold text-teal-700">{displayPatientUhid}</span></div>
-              <div><span className="text-slate-400 block text-[10px] uppercase">Rx No. / Date</span><span className="font-semibold text-slate-800">{displayRxNumber} • {new Date().toLocaleDateString("en-IN")}</span></div>
+              <div><span className="text-slate-400 block text-[10px] uppercase">Rx No. / Date & Time</span><span className="font-semibold text-slate-800">{displayRxNumber} • {new Date().toLocaleString("en-IN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true })}</span></div>
               <div>
                 <span className="text-slate-400 block text-[10px] uppercase">Vitals</span>
                 <span className="font-semibold text-slate-800">
@@ -555,51 +596,258 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
   );
 }
 
-export function BillingView({ tenant, patients, invoices, onCreateInvoice, onMarkPaid }) {
+export function BillingView({ tenant, patients, doctors = [], invoices, onCreateInvoice, onMarkPaid }) {
   const [patientId, setPatientId] = useState("");
-  const [amount, setAmount] = useState(String(tenant.defaultConsultationFee || 500));
+  const [doctorId, setDoctorId] = useState("");
+  const [items, setItems] = useState([
+    { description: "OPD Consultation Fee", qty: 1, rate: Number(tenant.defaultConsultationFee || 500) },
+  ]);
+  const [discount, setDiscount] = useState("0");
+  const [gstPercent, setGstPercent] = useState("0");
+  const [paymentMode, setPaymentMode] = useState("UPI");
+  const [markPaidNow, setMarkPaidNow] = useState(true);
+  const [previewInvId, setPreviewInvId] = useState(null);
+
+  const subTotal = items.reduce((s, it) => s + (Number(it.qty) || 1) * (Number(it.rate) || 0), 0);
+  const discountNum = Math.max(0, Number(discount) || 0);
+  const taxable = Math.max(0, subTotal - discountNum);
+  const gstAmount = (taxable * (Number(gstPercent) || 0)) / 100;
+  const netTotal = Math.round(taxable + gstAmount);
 
   async function handleCreate(e) {
     e.preventDefault();
     const pat = patients.find((p) => p.id === patientId) || patients[0];
     if (!pat) return;
-    await onCreateInvoice(pat, Number(amount) || 500);
+    const docObj = doctors.find((d) => d.id === doctorId) || doctors[0];
+    await onCreateInvoice({
+      patient: pat,
+      doctor: docObj,
+      items: items.filter((i) => i.description.trim()),
+      subTotal,
+      discountAmount: discountNum,
+      gstPercent: Number(gstPercent) || 0,
+      gstAmount,
+      netTotal,
+      paymentMode,
+      paidNow: markPaidNow,
+    });
+    setPreviewInvId(null);
   }
 
-  return (
-    <div className="space-y-4">
-      <form onSubmit={handleCreate} className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap gap-3 items-center">
-        <select value={patientId} onChange={(e) => setPatientId(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-sm flex-1 min-w-[180px]">
-          <option value="">Select Patient...</option>
-          {patients.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.uhid})</option>)}
-        </select>
-        <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-32 px-3 py-2 rounded-xl border border-slate-200 text-sm" placeholder="Amount ₹" />
-        <button type="submit" className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">+ Generate Bill</button>
-      </form>
+  const savedInv = previewInvId ? invoices.find((i) => i.id === previewInvId) : invoices[0];
+  let savedPayload = {};
+  if (savedInv?.payloadJson) {
+    try { savedPayload = JSON.parse(savedInv.payloadJson); } catch {}
+  }
 
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-        <table className="w-full text-left text-xs">
-          <thead className="bg-slate-50 text-slate-500 uppercase">
-            <tr><th className="p-3">Invoice</th><th className="p-3">Patient</th><th className="p-3">Total</th><th className="p-3">Paid</th><th className="p-3 text-right">Action</th></tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {invoices.map((inv) => (
-              <tr key={inv.id}>
-                <td className="p-3 font-mono font-semibold">{inv.invoiceNumber}</td>
-                <td className="p-3">{inv.patientName}</td>
-                <td className="p-3 font-bold">₹{Math.round(inv.netTotal || 0)}</td>
-                <td className="p-3">₹{Math.round(inv.amountPaid || 0)}</td>
-                <td className="p-3 text-right">
-                  {inv.paid ? (
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold">PAID</span>
-                  ) : (
-                    <button onClick={() => onMarkPaid(inv)} className="px-3 py-1 rounded-lg bg-teal-600 text-white font-bold cursor-pointer">Mark Paid</button>
-                  )}
-                </td>
-              </tr>
+  const displayInv = savedInv || {
+    invoiceNumber: "INV-PREVIEW",
+    patientName: patients.find((p) => p.id === patientId)?.name || "Patient",
+    patientUhid: patients.find((p) => p.id === patientId)?.uhid || "—",
+    netTotal,
+    amountPaid: markPaidNow ? netTotal : 0,
+    paid: markPaidNow,
+  };
+  const displayItems = Array.isArray(savedPayload.items) && savedPayload.items.length ? savedPayload.items : items;
+  const displayDateTime = savedPayload.billedAt || new Date().toLocaleString("en-IN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true });
+  const balanceDue = Math.max(0, (displayInv.netTotal || 0) - (displayInv.amountPaid || 0));
+
+  return (
+    <div className="grid xl:grid-cols-12 gap-5 items-start">
+      <div className="xl:col-span-6 space-y-4 no-print">
+        <form onSubmit={handleCreate} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <h2 className="text-sm font-extrabold text-slate-900">Create Itemized Clinic Bill / Receipt</h2>
+          <div className="grid sm:grid-cols-2 gap-2.5">
+            <select value={patientId} onChange={(e) => setPatientId(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-xs">
+              <option value="">Select Patient...</option>
+              {patients.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.uhid})</option>)}
+            </select>
+            <select value={doctorId} onChange={(e) => setDoctorId(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-xs">
+              <option value="">Primary / Consulting Doctor</option>
+              {doctors.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+            </select>
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex justify-between items-center">
+              <span className="text-[11px] font-bold uppercase text-slate-500">Bill Charges</span>
+              <button
+                type="button"
+                onClick={() => setItems([...items, { description: "", qty: 1, rate: 0 }])}
+                className="text-xs font-bold text-teal-700 hover:underline cursor-pointer"
+              >
+                + Add Item
+              </button>
+            </div>
+            {items.map((it, idx) => (
+              <div key={idx} className="flex gap-2 items-center">
+                <input
+                  placeholder="Service / Procedure / Medicine"
+                  value={it.description}
+                  onChange={(e) => setItems(items.map((x, i) => (i === idx ? { ...x, description: e.target.value } : x)))}
+                  className="flex-1 px-2.5 py-2 rounded-lg border border-slate-200 text-xs"
+                />
+                <input
+                  type="number"
+                  min="1"
+                  value={it.qty}
+                  onChange={(e) => setItems(items.map((x, i) => (i === idx ? { ...x, qty: e.target.value } : x)))}
+                  className="w-14 px-2 py-2 rounded-lg border border-slate-200 text-xs text-center"
+                  placeholder="Qty"
+                />
+                <input
+                  type="number"
+                  value={it.rate}
+                  onChange={(e) => setItems(items.map((x, i) => (i === idx ? { ...x, rate: e.target.value } : x)))}
+                  className="w-24 px-2 py-2 rounded-lg border border-slate-200 text-xs"
+                  placeholder="Rate ₹"
+                />
+                {items.length > 1 && (
+                  <button type="button" onClick={() => setItems(items.filter((_, i) => i !== idx))} className="text-rose-600 font-bold text-xs px-1 cursor-pointer">×</button>
+                )}
+              </div>
             ))}
-          </tbody>
-        </table>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            <div>
+              <label className="text-[10px] font-bold text-slate-500 uppercase">Discount (₹)</label>
+              <input type="number" value={discount} onChange={(e) => setDiscount(e.target.value)} className="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs" />
+            </div>
+            <div>
+              <label className="text-[10px] font-bold text-slate-500 uppercase">GST %</label>
+              <select value={gstPercent} onChange={(e) => setGstPercent(e.target.value)} className="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs">
+                <option value="0">0% (Medical Exempt)</option>
+                <option value="5">5% GST</option>
+                <option value="12">12% GST</option>
+                <option value="18">18% GST</option>
+              </select>
+            </div>
+            <div>
+              <label className="text-[10px] font-bold text-slate-500 uppercase">Payment Mode</label>
+              <select value={paymentMode} onChange={(e) => setPaymentMode(e.target.value)} className="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs">
+                <option value="UPI">UPI / QR</option>
+                <option value="CASH">Cash</option>
+                <option value="CARD">Card</option>
+              </select>
+            </div>
+          </div>
+
+          <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" checked={markPaidNow} onChange={(e) => setMarkPaidNow(e.target.checked)} className="accent-teal-600" />
+            Payment Received Now (Mark Paid — ₹{netTotal})
+          </label>
+
+          <button type="submit" className="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
+            Generate Invoice & Receipt (₹{netTotal})
+          </button>
+        </form>
+
+        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-slate-50 text-slate-500 uppercase">
+              <tr><th className="p-3">Invoice</th><th className="p-3">Patient</th><th className="p-3">Total</th><th className="p-3 text-right">Action</th></tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {invoices.map((inv) => (
+                <tr key={inv.id} onClick={() => setPreviewInvId(inv.id)} className="hover:bg-slate-50 cursor-pointer">
+                  <td className="p-3 font-mono font-semibold text-teal-700">{inv.invoiceNumber}</td>
+                  <td className="p-3">{inv.patientName}</td>
+                  <td className="p-3 font-bold">₹{Math.round(inv.netTotal || 0)}</td>
+                  <td className="p-3 text-right">
+                    {inv.paid ? (
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px]">PAID</span>
+                    ) : (
+                      <button type="button" onClick={(e) => { e.stopPropagation(); onMarkPaid(inv); }} className="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-bold text-[11px] cursor-pointer">Mark Paid</button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Printable Clinic Tax Invoice / Cash Receipt */}
+      <div className="xl:col-span-6 space-y-3">
+        <div className="flex justify-end gap-2 no-print">
+          <button onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
+            <Printer className="w-3.5 h-3.5" /> Print Bill / Receipt
+          </button>
+          <a
+            href={buildWhatsAppLink(
+              patients.find((p) => p.id === (savedInv?.patientId || patientId))?.phone || "",
+              `*${tenant.name} — Bill Receipt*\nInvoice: ${displayInv.invoiceNumber}\nPatient: ${displayInv.patientName}\nDate: ${displayDateTime}\nTotal: ₹${Math.round(displayInv.netTotal || 0)} | Paid: ₹${Math.round(displayInv.amountPaid || 0)}\n${balanceDue > 0 ? `Balance Due: ₹${Math.round(balanceDue)}\nUPI: ${tenant.upiVpa || tenant.phone || ""}` : "Status: PAID IN FULL ✅"}`
+            )}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold"
+          >
+            <MessageCircle className="w-3.5 h-3.5" /> Send Bill on WhatsApp (₹0)
+          </a>
+        </div>
+
+        <div className="bg-white rounded-2xl border-2 border-slate-800 overflow-hidden">
+          <div className="bg-slate-900 text-white px-6 py-4 flex justify-between items-start border-b-4 border-teal-500">
+            <div>
+              <div className="text-lg font-extrabold uppercase">{tenant.name}</div>
+              <div className="text-[11px] text-slate-300">{[tenant.address, tenant.city, tenant.phone].filter(Boolean).join(" • ")}</div>
+              {tenant.gstin && <div className="text-[10px] text-teal-300 font-mono mt-0.5">GSTIN: {tenant.gstin}</div>}
+            </div>
+            <div className="text-right">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-teal-300">TAX INVOICE / RECEIPT</div>
+              <div className="text-xs font-mono mt-0.5">{displayInv.invoiceNumber}</div>
+              <div className="text-[10px] text-slate-300">{displayDateTime}</div>
+            </div>
+          </div>
+
+          <div className="p-6 space-y-4 text-xs">
+            <div className="grid grid-cols-3 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div><span className="text-[10px] uppercase text-slate-400 block">Billed To</span><span className="font-bold text-slate-900">{displayInv.patientName}</span></div>
+              <div><span className="text-[10px] uppercase text-slate-400 block">UHID</span><span className="font-mono font-bold text-teal-700">{displayInv.patientUhid}</span></div>
+              <div><span className="text-[10px] uppercase text-slate-400 block">Doctor / Mode</span><span className="font-semibold text-slate-800">{savedPayload.doctorName || doctors[0]?.name || "Clinic"} • {savedPayload.paymentMode || paymentMode}</span></div>
+            </div>
+
+            <table className="w-full text-left border border-slate-200">
+              <thead className="bg-slate-100 text-slate-600 uppercase text-[10px]">
+                <tr>
+                  <th className="p-2">#</th>
+                  <th className="p-2">Description</th>
+                  <th className="p-2 text-center">Qty</th>
+                  <th className="p-2 text-right">Rate</th>
+                  <th className="p-2 text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {displayItems.map((it, idx) => {
+                  const amt = (Number(it.qty) || 1) * (Number(it.rate) || 0);
+                  return (
+                    <tr key={idx}>
+                      <td className="p-2 text-slate-500">{idx + 1}</td>
+                      <td className="p-2 font-semibold text-slate-900">{it.description}</td>
+                      <td className="p-2 text-center">{it.qty}</td>
+                      <td className="p-2 text-right">₹{Number(it.rate) || 0}</td>
+                      <td className="p-2 text-right font-bold">₹{Math.round(amt)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+
+            <div className="flex justify-between items-end pt-3 border-t border-slate-200">
+              <div className="text-[11px] text-slate-600 space-y-1">
+                {tenant.upiVpa && <div>UPI Pay ID: <span className="font-mono font-bold text-slate-900">{tenant.upiVpa}</span></div>}
+                <div>Status: <span className={`font-bold ${balanceDue > 0 ? "text-amber-700" : "text-emerald-700"}`}>{balanceDue > 0 ? `BALANCE DUE ₹${Math.round(balanceDue)}` : "PAID IN FULL ✅"}</span></div>
+              </div>
+              <div className="text-right space-y-1">
+                {Number(savedPayload.discountAmount) > 0 && <div className="text-[11px] text-slate-500">Discount: -₹{savedPayload.discountAmount}</div>}
+                {Number(savedPayload.gstAmount) > 0 && <div className="text-[11px] text-slate-500">GST ({savedPayload.gstPercent}%): ₹{Math.round(savedPayload.gstAmount)}</div>}
+                <div className="text-base font-extrabold text-slate-900">Net Total: ₹{Math.round(displayInv.netTotal || 0)}</div>
+                <div className="text-[10px] text-slate-400 pt-2">Authorized Clinic Signatory</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

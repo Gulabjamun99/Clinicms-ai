@@ -353,7 +353,7 @@ export default function App() {
             appointments={appointments}
             patients={patients}
             doctors={doctors}
-            onCreateAppointment={async (pat, docObj, slot) => {
+            onCreateAppointment={async (pat, docObj, slot, dateStr) => {
               const ref = doc(collection(db, "clinics", tenant.id, "appointments"));
               const tokenNumber = `T-${String(appointments.length + 1).padStart(2, "0")}`;
               await setDoc(ref, {
@@ -367,7 +367,7 @@ export default function App() {
                 doctorId: docObj?.id || "doc_1",
                 doctorName: docObj?.name || "Clinic Doctor",
                 specialty: docObj?.specialization || tenant.clinicProfile,
-                date: new Date().toLocaleDateString("en-GB"),
+                date: dateStr || new Date().toLocaleDateString("en-GB"),
                 timeSlot: slot,
                 status: "CONFIRMED",
                 tokenNumber,
@@ -419,20 +419,33 @@ export default function App() {
           <BillingView
             tenant={tenant}
             patients={patients}
+            doctors={doctors}
             invoices={invoices}
-            onCreateInvoice={async (pat, netTotal) => {
+            onCreateInvoice={async ({ patient, doctor, items, subTotal, discountAmount, gstPercent, gstAmount, netTotal, paymentMode, paidNow }) => {
               const ref = doc(collection(db, "clinics", tenant.id, "invoices"));
+              const billedAt = new Date().toLocaleString("en-IN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true });
               await setDoc(ref, {
                 clinicId: tenant.id,
                 ownerUid: tenant.ownerUid,
                 memberUids: members,
                 invoiceNumber: `INV-${Date.now().toString().slice(-6)}`,
-                patientId: pat.id,
-                patientName: pat.name,
-                patientUhid: pat.uhid,
+                patientId: patient.id,
+                patientName: patient.name,
+                patientUhid: patient.uhid,
+                doctorId: doctor?.id || "doc_1",
                 netTotal,
-                amountPaid: 0,
-                paid: false,
+                amountPaid: paidNow ? netTotal : 0,
+                paid: paidNow,
+                payloadJson: JSON.stringify({
+                  items,
+                  subTotal,
+                  discountAmount,
+                  gstPercent,
+                  gstAmount,
+                  paymentMode,
+                  doctorName: doctor?.name || "Clinic Doctor",
+                  billedAt,
+                }),
                 createdAt: serverTimestamp(),
                 updatedAt: serverTimestamp(),
               });
@@ -475,14 +488,19 @@ export default function App() {
               const { id, ownerUid, createdAt, ...rest } = updated;
               await updateDoc(doc(db, "clinics", tenant.id), { ...rest, updatedAt: serverTimestamp() });
             }}
-            onAddDoctor={async (name, specialization) => {
+            onAddDoctor={async (docDetails) => {
               const ref = doc(collection(db, "clinics", tenant.id, "doctors"));
               await setDoc(ref, {
                 clinicId: tenant.id,
                 ownerUid: tenant.ownerUid,
                 memberUids: members,
-                name,
-                specialization,
+                name: docDetails.name,
+                specialization: docDetails.specialization,
+                qualification: docDetails.qualification || "MBBS",
+                councilRegistrationNo: docDetails.councilRegistrationNo || "REG-PENDING",
+                opdTimings: docDetails.opdTimings || "",
+                consultationFee: docDetails.consultationFee || 500,
+                cabinName: docDetails.cabinName || "Cabin 1",
                 active: true,
                 createdAt: serverTimestamp(),
                 updatedAt: serverTimestamp(),

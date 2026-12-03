@@ -332,7 +332,7 @@ service cloud.firestore {
                          incoming().keys().hasAll(['clinicId', 'ownerUid', 'memberUids', 'name', 'specialization', 'createdAt', 'updatedAt']) &&
                          incoming().keys().hasOnly([
                            'clinicId', 'ownerUid', 'memberUids', 'name', 'specialization', 'qualification',
-                           'councilRegistrationNo', 'phone', 'email', 'consultationFee', 'cabinName', 'active', 'createdAt', 'updatedAt'
+                           'councilRegistrationNo', 'opdTimings', 'phone', 'email', 'consultationFee', 'cabinName', 'active', 'createdAt', 'updatedAt'
                          ]) &&
                          isValidDoctor(incoming(), clinicId) &&
                          hasValidServerTimestampsCreate(incoming());
@@ -344,7 +344,7 @@ service cloud.firestore {
                          hasValidServerTimestampsUpdate(incoming(), existing()) &&
                          incoming().diff(existing()).affectedKeys().hasOnly([
                            'memberUids', 'name', 'specialization', 'qualification', 'councilRegistrationNo',
-                           'phone', 'email', 'consultationFee', 'cabinName', 'active', 'updatedAt'
+                           'opdTimings', 'phone', 'email', 'consultationFee', 'cabinName', 'active', 'updatedAt'
                          ]);
         allow delete: if isValidId(doctorId) && isSignedIn() && existing().ownerUid == request.auth.uid;
       }

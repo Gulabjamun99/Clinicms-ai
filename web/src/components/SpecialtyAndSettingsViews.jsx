@@ -142,8 +142,15 @@ export function SettingsAndRbacView({
   onRejectJoin,
 }) {
   const [form, setForm] = useState(tenant);
-  const [docName, setDocName] = useState("");
-  const [docSpec, setDocSpec] = useState("General Medicine");
+  const [docForm, setDocForm] = useState({
+    name: "",
+    qualification: "MBBS, MD",
+    specialization: "General Medicine",
+    councilRegistrationNo: "",
+    opdTimings: "10:00 AM - 02:00 PM, 05:00 PM - 08:00 PM",
+    consultationFee: String(tenant.defaultConsultationFee || 500),
+    cabinName: `Cabin ${doctors.length + 1}`,
+  });
 
   const [staffName, setStaffName] = useState("");
   const [staffEmail, setStaffEmail] = useState("");
@@ -183,11 +190,15 @@ export function SettingsAndRbacView({
   return (
     <div className="space-y-6">
       <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-        <h2 className="text-sm font-bold text-slate-900">Clinic Profile & Custom Module Switches</h2>
+        <h2 className="text-sm font-bold text-slate-900">Clinic Letterhead & Custom Module Switches</h2>
         <div className="grid sm:grid-cols-3 gap-3">
-          <input value={form.name || ""} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Clinic Name" className="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input value={form.city || ""} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder="City" className="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input value={form.upiVpa || ""} onChange={(e) => setForm({ ...form, upiVpa: e.target.value })} placeholder="UPI VPA" className="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input value={form.name || ""} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Clinic / Hospital Name" className="px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold" />
+          <input value={form.tagline || ""} onChange={(e) => setForm({ ...form, tagline: e.target.value })} placeholder="Clinic Tagline (e.g. Multi-Specialty Care)" className="px-3 py-2 rounded-xl border border-slate-200 text-sm sm:col-span-2" />
+          <input value={form.address || ""} onChange={(e) => setForm({ ...form, address: e.target.value })} placeholder="Full Street Address" className="px-3 py-2 rounded-xl border border-slate-200 text-sm sm:col-span-2" />
+          <input value={form.city || ""} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder="City, State" className="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input value={form.phone || ""} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="Clinic Phone" className="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input value={form.upiVpa || ""} onChange={(e) => setForm({ ...form, upiVpa: e.target.value })} placeholder="Clinic UPI ID (e.g. clinic@okicici)" className="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input value={form.gstin || ""} onChange={(e) => setForm({ ...form, gstin: e.target.value })} placeholder="GSTIN (Optional)" className="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
         </div>
         <div className="grid sm:grid-cols-3 gap-2">
           {[
@@ -212,17 +223,45 @@ export function SettingsAndRbacView({
 
       <div className="grid lg:grid-cols-2 gap-5">
         <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2"><UserPlus className="w-4 h-4" /> Doctors Directory</h3>
-          <div className="flex gap-2">
-            <input placeholder="Dr. Name" value={docName} onChange={(e) => setDocName(e.target.value)} className="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-            <input placeholder="Specialty" value={docSpec} onChange={(e) => setDocSpec(e.target.value)} className="w-36 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-            <button onClick={() => { if (docName.trim()) { onAddDoctor(docName.trim(), docSpec.trim()); setDocName(""); } }} className="px-3 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold cursor-pointer">Add</button>
+          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2"><UserPlus className="w-4 h-4" /> Doctors & Individual Stamp Pad Headers</h3>
+          <p className="text-[11px] text-slate-500">Har doctor apna Qualification, Reg. No., OPD Timing aur Fee set kar sakta hai — Rx aur Bill par unhi ka stamp header aayega.</p>
+          <div className="grid sm:grid-cols-2 gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <input placeholder="Dr. Full Name *" value={docForm.name} onChange={(e) => setDocForm({ ...docForm, name: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold" />
+            <input placeholder="Qualification (e.g. MBBS, MD / BDS)" value={docForm.qualification} onChange={(e) => setDocForm({ ...docForm, qualification: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
+            <input placeholder="Specialty (e.g. General Physician)" value={docForm.specialization} onChange={(e) => setDocForm({ ...docForm, specialization: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
+            <input placeholder="Medical Reg. No. (e.g. MCI-45210)" value={docForm.councilRegistrationNo} onChange={(e) => setDocForm({ ...docForm, councilRegistrationNo: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
+            <input placeholder="OPD Timings (e.g. 10 AM - 2 PM, 5 PM - 8 PM)" value={docForm.opdTimings} onChange={(e) => setDocForm({ ...docForm, opdTimings: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs sm:col-span-2" />
+            <input type="number" placeholder="Consult Fee (₹)" value={docForm.consultationFee} onChange={(e) => setDocForm({ ...docForm, consultationFee: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
+            <input placeholder="Cabin (e.g. Cabin 1)" value={docForm.cabinName} onChange={(e) => setDocForm({ ...docForm, cabinName: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
+            <button
+              type="button"
+              onClick={() => {
+                if (!docForm.name.trim()) return;
+                onAddDoctor({
+                  name: docForm.name.trim(),
+                  qualification: docForm.qualification.trim(),
+                  specialization: docForm.specialization.trim(),
+                  councilRegistrationNo: docForm.councilRegistrationNo.trim() || "REG-PENDING",
+                  opdTimings: docForm.opdTimings.trim(),
+                  consultationFee: Number(docForm.consultationFee) || 500,
+                  cabinName: docForm.cabinName.trim() || "Cabin 1",
+                });
+                setDocForm({ ...docForm, name: "", councilRegistrationNo: "" });
+              }}
+              className="sm:col-span-2 py-2 rounded-lg bg-teal-600 text-white text-xs font-bold cursor-pointer"
+            >
+              + Add Doctor Stamp Pad Profile
+            </button>
           </div>
           <div className="space-y-1.5">
             {doctors.map((d) => (
-              <div key={d.id} className="p-2.5 rounded-xl bg-slate-50 text-xs flex justify-between">
-                <span className="font-bold">{d.name}</span>
-                <span className="text-slate-500">{d.specialization}</span>
+              <div key={d.id} className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs flex justify-between items-center gap-2">
+                <div>
+                  <div className="font-bold text-slate-900">{d.name} <span className="font-normal text-slate-500">({d.qualification || "MBBS"})</span></div>
+                  <div className="text-[11px] text-slate-500">{d.specialization} • Reg: {d.councilRegistrationNo || "—"} • ₹{d.consultationFee || 500}</div>
+                  {d.opdTimings && <div className="text-[10px] text-teal-700">OPD: {d.opdTimings}</div>}
+                </div>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-slate-200">{d.cabinName || "Cabin 1"}</span>
               </div>
             ))}
           </div>
