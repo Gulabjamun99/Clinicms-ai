@@ -137,12 +137,48 @@ export function SettingsAndRbacView({
   joinRequests,
   onSaveTenant,
   onAddDoctor,
+  onCreateStaffSubId,
   onApproveJoin,
   onRejectJoin,
 }) {
   const [form, setForm] = useState(tenant);
   const [docName, setDocName] = useState("");
   const [docSpec, setDocSpec] = useState("General Medicine");
+
+  const [staffName, setStaffName] = useState("");
+  const [staffEmail, setStaffEmail] = useState("");
+  const [staffPass, setStaffPass] = useState("");
+  const [staffRole, setStaffRole] = useState("RECEPTIONIST");
+  const [staffMsg, setStaffMsg] = useState("");
+  const [creatingStaff, setCreatingStaff] = useState(false);
+
+  const inviteLink = `${window.location.origin}/?join=${tenant.id}`;
+
+  async function handleCreateStaff(e) {
+    e.preventDefault();
+    if (!staffName.trim() || !staffEmail.trim() || staffPass.length < 6) {
+      setStaffMsg("Name, email, and password (min 6 chars) are required.");
+      return;
+    }
+    setCreatingStaff(true);
+    setStaffMsg("");
+    try {
+      await onCreateStaffSubId({
+        name: staffName.trim(),
+        email: staffEmail.trim(),
+        password: staffPass,
+        role: staffRole,
+      });
+      setStaffMsg(`Sub-ID created for ${staffName.trim()} (${staffRole})! Share their email & password to log in.`);
+      setStaffName("");
+      setStaffEmail("");
+      setStaffPass("");
+    } catch (err) {
+      setStaffMsg(err.message || "Failed to create staff Sub-ID");
+    } finally {
+      setCreatingStaff(false);
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -193,9 +229,32 @@ export function SettingsAndRbacView({
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-teal-600" /> Staff RBAC & Join Requests</h3>
-          <div className="text-[11px] bg-slate-100 p-2.5 rounded-xl font-mono">
-            Clinic Invite Code (Clinic ID): <span className="font-bold select-all">{tenant.id}</span>
+          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-teal-600" /> Staff Sub-IDs & Permissions</h3>
+
+          <form onSubmit={handleCreateStaff} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div className="text-xs font-bold text-slate-800">Create New Staff Sub-ID (Direct Login)</div>
+            <div className="grid sm:grid-cols-2 gap-2">
+              <input required placeholder="Staff Name (e.g. Priya Desk)" value={staffName} onChange={(e) => setStaffName(e.target.value)} className="px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
+              <select value={staffRole} onChange={(e) => setStaffRole(e.target.value)} className="px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold">
+                <option value="RECEPTIONIST">Receptionist (Patients, Queue, Billing)</option>
+                <option value="DOCTOR">Associate Doctor (Patients, Queue, EMR)</option>
+                <option value="ACCOUNTANT">Accountant (Billing, GST, CSV)</option>
+                <option value="PHARMACIST">Pharmacist (Pharmacy & Rx)</option>
+              </select>
+              <input required type="email" placeholder="Staff Email" value={staffEmail} onChange={(e) => setStaffEmail(e.target.value)} className="px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
+              <input required type="password" placeholder="Password (min 6 chars)" value={staffPass} onChange={(e) => setStaffPass(e.target.value)} className="px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
+            </div>
+            <button type="submit" disabled={creatingStaff} className="w-full py-2 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer disabled:opacity-50">
+              {creatingStaff ? "Creating Sub-ID..." : "+ Create Staff Sub-ID"}
+            </button>
+            {staffMsg && <div className="text-[11px] text-teal-700 font-medium">{staffMsg}</div>}
+          </form>
+
+          <div className="text-[11px] bg-slate-100 p-2.5 rounded-xl flex items-center justify-between gap-2">
+            <span className="truncate font-mono">Invite Link: {inviteLink}</span>
+            <button type="button" onClick={() => navigator.clipboard?.writeText(inviteLink)} className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-bold shrink-0 cursor-pointer">
+              Copy
+            </button>
           </div>
           {joinRequests.map((req) => (
             <div key={req.id} className="p-2.5 rounded-xl border border-amber-200 bg-amber-50 flex items-center justify-between text-xs">

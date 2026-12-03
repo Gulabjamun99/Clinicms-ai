@@ -26,6 +26,17 @@ export const auth = getAuth(app);
 export const db = getFirestore(app, databaseId);
 export const googleProvider = new GoogleAuthProvider();
 
+// Secondary Firebase app instance so Clinic Owner can create Staff Sub-IDs without getting signed out
+const staffCreatorApp = initializeApp(firebaseConfig, "StaffCreator");
+const staffCreatorAuth = getAuth(staffCreatorApp);
+
+export async function createStaffSubAccount(email, password) {
+  const cred = await createUserWithEmailAndPassword(staffCreatorAuth, email, password);
+  const newUid = cred.user.uid;
+  await signOut(staffCreatorAuth);
+  return newUid;
+}
+
 export const loginWithGoogle = () => signInWithPopup(auth, googleProvider);
 export const loginWithEmail = (email, password) =>
   signInWithEmailAndPassword(auth, email, password);

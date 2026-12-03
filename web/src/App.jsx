@@ -25,7 +25,7 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
-import { auth, db, logoutUser } from "./firebase";
+import { auth, db, logoutUser, createStaffSubAccount } from "./firebase";
 import AuthView from "./components/AuthView";
 import OnboardingWizard from "./components/OnboardingWizard";
 import { DashboardView, PatientsView, QueueView, EmrAndRxView, BillingView } from "./components/ClinicViews";
@@ -56,9 +56,10 @@ export default function App() {
   const [staffList, setStaffList] = useState([]);
   const [joinRequests, setJoinRequests] = useState([]);
 
-  const [joinCode, setJoinCode] = useState("");
+  const [joinCode, setJoinCode] = useState(() => new URLSearchParams(window.location.search).get("join") || "");
   const [joinRole, setJoinRole] = useState("RECEPTIONIST");
   const [joinStatus, setJoinStatus] = useState("");
+  const [noClinicFound, setNoClinicFound] = useState(false);
   const [onboardingSkipped, setOnboardingSkipped] = useState(false);
 
   useEffect(() => {
@@ -75,6 +76,7 @@ export default function App() {
     const q = query(collection(db, "clinics"), where("memberUids", "array-contains", user.uid));
     const unsub = onSnapshot(q, async (snap) => {
       if (!snap.empty) {
+        setNoClinicFound(false);
         const d = snap.docs[0];
         const data = { id: d.id, ...d.data() };
         setTenant(data);
@@ -85,28 +87,8 @@ export default function App() {
           setRole(staffSnap.exists() ? staffSnap.data().role : "RECEPTIONIST");
         }
       } else {
-        const ref = doc(db, "clinics", user.uid);
-        const initial = {
-          ownerUid: user.uid,
-          memberUids: [user.uid],
-          name: "My Clinic",
-          city: "",
-          phone: "",
-          clinicProfile: "MULTISPECIALTY",
-          queueModuleEnabled: true,
-          aiEmrModuleEnabled: true,
-          dentalModuleEnabled: true,
-          pharmacyModuleEnabled: true,
-          billingModuleEnabled: true,
-          whatsappModuleEnabled: true,
-          onboardingCompleted: false,
-          soloPractice: false,
-          defaultConsultationFee: 500,
-          upiVpa: "",
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        };
-        await setDoc(ref, initial);
+        setTenant(null);
+        setNoClinicFound(true);
       }
     });
     return () => unsub();
@@ -146,6 +128,94 @@ export default function App() {
     return <div className="min-h-screen flex items-center justify-center text-sm text-slate-500">Loading ClinicOS AI...</div>;
   }
   if (!user) return <AuthView />;
+
+  async function createNewOwnerClinic() {
+    const ref = doc(db, "clinics", user.uid);
+    await setDoc(ref, {
+      ownerUid: user.uid,
+      memberUids: [user.uid],
+      name: "My Clinic",
+      city: "",
+      phone: "",
+      clinicProfile: "MULTISPECIALTY",
+      queueModuleEnabled: true,
+      aiEmrModuleEnabled: true,
+      dentalModuleEnabled: true,
+      pharmacyModuleEnabled: true,
+      billingModuleEnabled: true,
+      whatsappModuleEnabled: true,
+      onboardingCompleted: false,
+      soloPractice: false,
+      defaultConsultationFee: 500,
+      upiVpa: "",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+  }
+
+  async function requestJoinClinic(e) {
+    e.preventDefault();
+    if (!joinCode.trim()) return;
+    await setDoc(doc(db, "clinics", joinCode.trim(), "join_requests", user.uid), {
+      clinicId: joinCode.trim(),
+      uid: user.uid,
+      name: user.displayName || user.email || "Staff",
+      email: user.email || "",
+      requestedRole: joinRole,
+      status: "PENDING",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    setJoinStatus("Join request sent! Ask your Head Doctor / Owner to click Approve in Setup & RBAC.");
+    setJoinCode("");
+  }
+
+  if (noClinicFound) {
+    return (
+      <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
+        <div className="max-w-2xl w-full bg-white rounded-3xl p-7 shadow-2xl space-y-5">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="text-xl font-extrabold text-slate-900">Welcome, {user.email}</h1>
+              <p className="text-xs text-slate-500">Choose how you want to use ClinicOS AI:</p>
+            </div>
+            <button onClick={logoutUser} className="text-xs font-semibold text-rose-600 cursor-pointer">Sign Out</button>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="p-5 rounded-2xl border-2 border-slate-900 bg-slate-50 flex flex-col justify-between space-y-4">
+              <div>
+                <div className="text-sm font-extrabold text-slate-900">I am Head Doctor / Clinic Owner</div>
+                <p className="text-xs text-slate-600 mt-1">
+                  Create your own clinic workspace, customize modules, and issue Sub-IDs to Reception & Staff.
+                </p>
+              </div>
+              <button onClick={createNewOwnerClinic} className="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                Start New Clinic Setup →
+              </button>
+            </div>
+
+            <form onSubmit={requestJoinClinic} className="p-5 rounded-2xl border border-slate-200 space-y-3">
+              <div className="text-sm font-extrabold text-slate-900">I am Clinic Staff (Joining a Clinic)</div>
+              <p className="text-xs text-slate-500">Ask your Head Doctor for the Clinic Invite ID or Link.</p>
+              <input required value={joinCode} onChange={(e) => setJoinCode(e.target.value)} placeholder="Paste Clinic ID" className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              <select value={joinRole} onChange={(e) => setJoinRole(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                <option value="RECEPTIONIST">Receptionist</option>
+                <option value="DOCTOR">Associate Doctor</option>
+                <option value="ACCOUNTANT">Accountant</option>
+                <option value="PHARMACIST">Pharmacist</option>
+              </select>
+              <button type="submit" className="w-full py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold cursor-pointer">
+                Request Access
+              </button>
+              {joinStatus && <div className="text-[11px] text-teal-700 font-semibold">{joinStatus}</div>}
+            </form>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!tenant) {
     return <div className="min-h-screen flex items-center justify-center text-sm text-slate-500">Connecting Clinic Workspace...</div>;
   }
@@ -413,6 +483,25 @@ export default function App() {
                 memberUids: members,
                 name,
                 specialization,
+                active: true,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp(),
+              });
+            }}
+            onCreateStaffSubId={async ({ name, email, password, role: staffRole }) => {
+              const newUid = await createStaffSubAccount(email, password);
+              await updateDoc(doc(db, "clinics", tenant.id), {
+                memberUids: arrayUnion(newUid),
+                updatedAt: serverTimestamp(),
+              });
+              await setDoc(doc(db, "clinics", tenant.id, "staff", newUid), {
+                clinicId: tenant.id,
+                ownerUid: tenant.ownerUid,
+                memberUids: [...members, newUid],
+                uid: newUid,
+                name,
+                email,
+                role: staffRole,
                 active: true,
                 createdAt: serverTimestamp(),
                 updatedAt: serverTimestamp(),
