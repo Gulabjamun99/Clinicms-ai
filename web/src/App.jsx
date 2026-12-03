@@ -353,6 +353,34 @@ export default function App() {
             appointments={appointments}
             patients={patients}
             doctors={doctors}
+            onConsultPatient={
+              allowedTabs.includes("emr") && tenant.aiEmrModuleEnabled !== false
+                ? (apt) => {
+                    const pat = patients.find((p) => p.id === apt.patientId) || {
+                      id: apt.patientId,
+                      name: apt.patientName,
+                      uhid: apt.patientUhid,
+                      phone: apt.patientPhone,
+                    };
+                    setSelectedPatient(pat);
+                    setActiveTab("emr");
+                  }
+                : null
+            }
+            onQuickBill={
+              allowedTabs.includes("billing") && tenant.billingModuleEnabled !== false
+                ? (apt) => {
+                    const pat = patients.find((p) => p.id === apt.patientId) || {
+                      id: apt.patientId,
+                      name: apt.patientName,
+                      uhid: apt.patientUhid,
+                      phone: apt.patientPhone,
+                    };
+                    setSelectedPatient(pat);
+                    setActiveTab("billing");
+                  }
+                : null
+            }
             onCreateAppointment={async (pat, docObj, slot, dateStr, source) => {
               const ref = doc(collection(db, "clinics", tenant.id, "appointments"));
               const tokenNumber = `T-${String(appointments.length + 1).padStart(2, "0")}`;
@@ -456,6 +484,7 @@ export default function App() {
             patients={patients}
             doctors={doctors}
             invoices={invoices}
+            selectedPatient={selectedPatient}
             onCreateInvoice={async ({ patient, doctor, items, subTotal, discountAmount, gstPercent, gstAmount, netTotal, paymentMode, paidNow }) => {
               const ref = doc(collection(db, "clinics", tenant.id, "invoices"));
               const billedAt = new Date().toLocaleString("en-IN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true });

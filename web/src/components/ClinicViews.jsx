@@ -203,7 +203,7 @@ const OPD_SLOTS = [
   "08:00 PM", "08:30 PM", "Walk-In Now",
 ];
 
-export function QueueView({ appointments, patients, doctors, onCreateAppointment, onUpdateStatus }) {
+export function QueueView({ appointments, patients, doctors, onCreateAppointment, onUpdateStatus, onConsultPatient, onQuickBill }) {
   const [patientId, setPatientId] = useState("");
   const [doctorId, setDoctorId] = useState("");
   const [dateInput, setDateInput] = useState(() => new Date().toISOString().slice(0, 10));
@@ -291,6 +291,22 @@ export function QueueView({ appointments, patients, doctors, onCreateAppointment
                     Same-Day WA
                   </a>
                 </>
+              )}
+              {onQuickBill && (
+                <button
+                  onClick={() => onQuickBill(a)}
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-200 text-xs font-bold cursor-pointer"
+                >
+                  Bill / Fee
+                </button>
+              )}
+              {onConsultPatient && (
+                <button
+                  onClick={() => onConsultPatient(a)}
+                  className="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer"
+                >
+                  Consult / Rx
+                </button>
               )}
               {a.status !== "CHECKED_IN" && a.status !== "COMPLETED" && (
                 <button onClick={() => onUpdateStatus(a.id, "CHECKED_IN")} className="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold cursor-pointer">Check-In</button>
@@ -713,8 +729,8 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
   );
 }
 
-export function BillingView({ tenant, patients, doctors = [], invoices, onCreateInvoice, onUpdateInvoice, onDeleteInvoice, onMarkPaid }) {
-  const [patientId, setPatientId] = useState("");
+export function BillingView({ tenant, patients, doctors = [], invoices, selectedPatient, onCreateInvoice, onUpdateInvoice, onDeleteInvoice, onMarkPaid }) {
+  const [patientId, setPatientId] = useState(selectedPatient?.id || "");
   const [doctorId, setDoctorId] = useState("");
   const [items, setItems] = useState([
     { description: "OPD Consultation Fee", qty: 1, rate: Number(tenant.defaultConsultationFee || 500) },
