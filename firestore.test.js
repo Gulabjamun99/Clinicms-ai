@@ -279,13 +279,13 @@ test("Ghost fields, future timestamps, and immutable Rx/Payment/Audit tampering 
       updatedAt: past,
     })
   );
-  await assertFails(
+  await assertSucceeds(
     ownerDb.collection("clinics").doc(CLINIC_ID).collection("prescriptions").doc("rx_1").update({
-      diagnosis: "Tampered",
+      diagnosis: "Viral Fever (Updated)",
       updatedAt: new Date(Date.now() - 1000),
     })
   );
-  await assertFails(
+  await assertSucceeds(
     ownerDb.collection("clinics").doc(CLINIC_ID).collection("prescriptions").doc("rx_1").delete()
   );
 

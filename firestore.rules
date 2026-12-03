@@ -442,7 +442,16 @@ service cloud.firestore {
                          ]) &&
                          isValidPrescription(incoming(), clinicId) &&
                          hasValidServerTimestampsCreate(incoming());
-        allow update, delete: if false; // Clinical prescriptions are immutable statutory records
+        allow update: if isValidId(rxId) &&
+                         isClinicMemberData(existing()) &&
+                         incoming().clinicId == existing().clinicId &&
+                         incoming().ownerUid == existing().ownerUid &&
+                         isValidPrescription(incoming(), clinicId) &&
+                         hasValidServerTimestampsUpdate(incoming(), existing()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'diagnosis', 'payloadJson', 'updatedAt'
+                         ]);
+        allow delete: if isValidId(rxId) && isSignedIn() && existing().ownerUid == request.auth.uid;
       }
 
       match /invoices/{invoiceId} {
@@ -465,7 +474,7 @@ service cloud.firestore {
                          isValidInvoice(incoming(), clinicId) &&
                          hasValidServerTimestampsUpdate(incoming(), existing()) &&
                          incoming().diff(existing()).affectedKeys().hasOnly([
-                           'memberUids', 'amountPaid', 'paid', 'payloadJson', 'updatedAt'
+                           'memberUids', 'netTotal', 'amountPaid', 'paid', 'payloadJson', 'updatedAt'
                          ]);
         allow delete: if isValidId(invoiceId) && isSignedIn() && existing().ownerUid == request.auth.uid;
       }

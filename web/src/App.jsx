@@ -412,6 +412,16 @@ export default function App() {
                 updatedAt: serverTimestamp(),
               });
             }}
+            onUpdateRx={async (rxId, { diagnosis, complaints, medsText, advice, vitals, medsList }) => {
+              await updateDoc(doc(db, "clinics", tenant.id, "prescriptions", rxId), {
+                diagnosis,
+                payloadJson: JSON.stringify({ complaints, medsText, advice, vitals, medsList }),
+                updatedAt: serverTimestamp(),
+              });
+            }}
+            onDeleteRx={async (rxId) => {
+              await deleteDoc(doc(db, "clinics", tenant.id, "prescriptions", rxId));
+            }}
           />
         )}
 
@@ -449,6 +459,28 @@ export default function App() {
                 createdAt: serverTimestamp(),
                 updatedAt: serverTimestamp(),
               });
+            }}
+            onUpdateInvoice={async (invId, { doctor, items, subTotal, discountAmount, gstPercent, gstAmount, netTotal, paymentMode, paidNow }) => {
+              const billedAt = new Date().toLocaleString("en-IN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true });
+              await updateDoc(doc(db, "clinics", tenant.id, "invoices", invId), {
+                netTotal,
+                amountPaid: paidNow ? netTotal : 0,
+                paid: paidNow,
+                payloadJson: JSON.stringify({
+                  items,
+                  subTotal,
+                  discountAmount,
+                  gstPercent,
+                  gstAmount,
+                  paymentMode,
+                  doctorName: doctor?.name || "Clinic Doctor",
+                  billedAt,
+                }),
+                updatedAt: serverTimestamp(),
+              });
+            }}
+            onDeleteInvoice={async (invId) => {
+              await deleteDoc(doc(db, "clinics", tenant.id, "invoices", invId));
             }}
             onMarkPaid={async (inv) => {
               await updateDoc(doc(db, "clinics", tenant.id, "invoices", inv.id), {

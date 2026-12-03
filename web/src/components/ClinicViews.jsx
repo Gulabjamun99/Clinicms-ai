@@ -209,6 +209,7 @@ export function QueueView({ appointments, patients, doctors, onCreateAppointment
   const [dateInput, setDateInput] = useState(() => new Date().toISOString().slice(0, 10));
   const [timeSlot, setTimeSlot] = useState("10:30 AM");
   const [customTime, setCustomTime] = useState("");
+  const [bookingSource, setBookingSource] = useState("PHONE_CALL");
 
   async function handleBook(e) {
     e.preventDefault();
@@ -220,13 +221,13 @@ export function QueueView({ appointments, patients, doctors, onCreateAppointment
     const chosenSlot = customTime.trim() || (timeSlot === "Walk-In Now"
       ? new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true }).toUpperCase()
       : timeSlot);
-    await onCreateAppointment(pat, doc, chosenSlot, formattedDate);
+    await onCreateAppointment(pat, doc, chosenSlot, formattedDate, bookingSource);
     setCustomTime("");
   }
 
   return (
     <div className="space-y-4">
-      <form onSubmit={handleBook} className="bg-white rounded-2xl border border-slate-200 p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
+      <form onSubmit={handleBook} className="bg-white rounded-2xl border border-slate-200 p-4 grid sm:grid-cols-2 lg:grid-cols-6 gap-3 items-center">
         <select value={patientId} onChange={(e) => setPatientId(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-sm">
           <option value="">Select Patient...</option>
           {patients.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.uhid})</option>)}
@@ -242,6 +243,12 @@ export function QueueView({ appointments, patients, doctors, onCreateAppointment
           </select>
           <input placeholder="Custom" value={customTime} onChange={(e) => setCustomTime(e.target.value)} className="w-20 px-2 py-2 rounded-xl border border-slate-200 text-xs" />
         </div>
+        <select value={bookingSource} onChange={(e) => setBookingSource(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold">
+          <option value="PHONE_CALL">📞 Phone Call</option>
+          <option value="WHATSAPP_MANUAL">💬 WhatsApp</option>
+          <option value="WALK_IN">🚶 Walk-In</option>
+          <option value="WEB_DESK">💻 Reception Desk</option>
+        </select>
         <button type="submit" className="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
           + Issue Token
         </button>
@@ -255,11 +262,36 @@ export function QueueView({ appointments, patients, doctors, onCreateAppointment
                 {a.tokenNumber || "T-01"}
               </div>
               <div>
-                <div className="font-bold text-sm text-slate-900">{a.patientName} <span className="text-xs font-normal text-slate-400">({a.patientUhid})</span></div>
+                <div className="font-bold text-sm text-slate-900">
+                  {a.patientName} <span className="text-xs font-normal text-slate-400">({a.patientUhid})</span>
+                  <span className="ml-2 px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-semibold">
+                    {a.bookingSource || "DESK"}
+                  </span>
+                </div>
                 <div className="text-xs text-slate-500">{a.doctorName} • {a.date} at {a.timeSlot} • <span className="font-semibold text-teal-700">{a.status}</span></div>
               </div>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
+              {a.patientPhone && a.status !== "COMPLETED" && (
+                <>
+                  <a
+                    href={buildWhatsAppLink(a.patientPhone, `Namaste ${a.patientName} ji, yeh reminder hai: kal (${a.date}) aapka appointment ${a.doctorName} ke saath ${a.timeSlot} par hai. Token: ${a.tokenNumber || "T-01"}.`)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold"
+                  >
+                    1-Day WA
+                  </a>
+                  <a
+                    href={buildWhatsAppLink(a.patientPhone, `Namaste ${a.patientName} ji, aaj (${a.date}) aapka appointment ${a.doctorName} ke saath ${a.timeSlot} par hai. Kripya samay par pahunchein. Token: ${a.tokenNumber || "T-01"}.`)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-[11px] font-bold"
+                  >
+                    Same-Day WA
+                  </a>
+                </>
+              )}
               {a.status !== "CHECKED_IN" && a.status !== "COMPLETED" && (
                 <button onClick={() => onUpdateStatus(a.id, "CHECKED_IN")} className="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold cursor-pointer">Check-In</button>
               )}
@@ -280,7 +312,7 @@ export function QueueView({ appointments, patients, doctors, onCreateAppointment
   );
 }
 
-export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, onCreateRx }) {
+export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, onCreateRx, onUpdateRx, onDeleteRx }) {
   const [selectedDoctorId, setSelectedDoctorId] = useState("");
   const activeDoc =
     doctors.find((d) => d.id === selectedDoctorId) ||
@@ -301,6 +333,7 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
   ]);
   const [advice, setAdvice] = useState("Drink plenty of warm fluids and rest.");
   const [previewRxId, setPreviewRxId] = useState(null);
+  const [editingRxId, setEditingRxId] = useState(null);
 
   function addMedRow() {
     setMeds([...meds, { name: "", freq: "1-0-1 (Twice Daily)", timing: "After Food", duration: "5 Days" }]);
@@ -314,21 +347,61 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
     setMeds(meds.filter((_, i) => i !== idx));
   }
 
+  function startEditRx(rx) {
+    if (!rx) return;
+    let p = {};
+    try { p = JSON.parse(rx.payloadJson || "{}"); } catch {}
+    setEditingRxId(rx.id);
+    setComplaints(p.complaints || "");
+    setDiagnosis(rx.diagnosis || "");
+    setAdvice(p.advice || "");
+    setVitals(p.vitals || { bp: "120/80", pulse: "76", temp: "98.6", weight: "" });
+    if (Array.isArray(p.medsList) && p.medsList.length) {
+      setMeds(p.medsList);
+    } else if (p.medsText) {
+      setMeds(
+        String(p.medsText).split("\n").filter(Boolean).map((line) => {
+          const [name = "", freq = "1-0-1 (Twice Daily)", timing = "After Food", duration = "3 Days"] = line.split("|").map((s) => s.trim());
+          return { name, freq, timing, duration };
+        })
+      );
+    }
+  }
+
+  function cancelEditRx() {
+    setEditingRxId(null);
+    setDiagnosis("");
+    setComplaints("");
+  }
+
   async function handleSaveRx(e) {
     e.preventDefault();
-    if (!selectedPatient || !diagnosis.trim()) return;
+    if (!diagnosis.trim()) return;
     const validMeds = meds.filter((m) => m.name.trim());
     const medsText = validMeds.map((m) => `${m.name} | ${m.freq} | ${m.timing} | ${m.duration}`).join("\n");
-    await onCreateRx({
-      patient: selectedPatient,
-      doctor: activeDoc,
-      diagnosis: diagnosis.trim(),
-      complaints: complaints.trim(),
-      medsText,
-      advice: advice.trim(),
-      vitals,
-      medsList: validMeds,
-    });
+    if (editingRxId && onUpdateRx) {
+      await onUpdateRx(editingRxId, {
+        diagnosis: diagnosis.trim(),
+        complaints: complaints.trim(),
+        medsText,
+        advice: advice.trim(),
+        vitals,
+        medsList: validMeds,
+      });
+      setEditingRxId(null);
+    } else {
+      if (!selectedPatient) return;
+      await onCreateRx({
+        patient: selectedPatient,
+        doctor: activeDoc,
+        diagnosis: diagnosis.trim(),
+        complaints: complaints.trim(),
+        medsText,
+        advice: advice.trim(),
+        vitals,
+        medsList: validMeds,
+      });
+    }
     setDiagnosis("");
     setComplaints("");
     setPreviewRxId(null);
@@ -462,9 +535,16 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
           <input placeholder="Follow-up instructions" value={advice} onChange={(e) => setAdvice(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 text-xs" />
         </div>
 
-        <button type="submit" disabled={!selectedPatient} className="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold disabled:opacity-40 cursor-pointer">
-          Sign & Save Prescription (Immutable)
-        </button>
+        <div className="flex gap-2">
+          {editingRxId && (
+            <button type="button" onClick={cancelEditRx} className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">
+              Cancel Edit
+            </button>
+          )}
+          <button type="submit" disabled={!editingRxId && !selectedPatient} className="flex-1 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold disabled:opacity-40 cursor-pointer">
+            {editingRxId ? "Update Prescription" : "Sign & Save Prescription"}
+          </button>
+        </div>
       </form>
 
       <div className="xl:col-span-7 space-y-4">
@@ -481,6 +561,25 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
               ))}
               {!prescriptions.length && <option value="">Live Draft</option>}
             </select>
+            {savedPreview && (
+              <>
+                <button type="button" onClick={() => startEditRx(savedPreview)} className="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (window.confirm(`Delete prescription ${savedPreview.rxNumber}?`)) {
+                      onDeleteRx?.(savedPreview.id);
+                      setPreviewRxId(null);
+                    }
+                  }}
+                  className="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer"
+                >
+                  Delete
+                </button>
+              </>
+            )}
           </div>
           <div className="flex gap-2">
             <button onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
@@ -596,7 +695,7 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
   );
 }
 
-export function BillingView({ tenant, patients, doctors = [], invoices, onCreateInvoice, onMarkPaid }) {
+export function BillingView({ tenant, patients, doctors = [], invoices, onCreateInvoice, onUpdateInvoice, onDeleteInvoice, onMarkPaid }) {
   const [patientId, setPatientId] = useState("");
   const [doctorId, setDoctorId] = useState("");
   const [items, setItems] = useState([
@@ -607,6 +706,7 @@ export function BillingView({ tenant, patients, doctors = [], invoices, onCreate
   const [paymentMode, setPaymentMode] = useState("UPI");
   const [markPaidNow, setMarkPaidNow] = useState(true);
   const [previewInvId, setPreviewInvId] = useState(null);
+  const [editingInvId, setEditingInvId] = useState(null);
 
   const subTotal = items.reduce((s, it) => s + (Number(it.qty) || 1) * (Number(it.rate) || 0), 0);
   const discountNum = Math.max(0, Number(discount) || 0);
@@ -614,24 +714,59 @@ export function BillingView({ tenant, patients, doctors = [], invoices, onCreate
   const gstAmount = (taxable * (Number(gstPercent) || 0)) / 100;
   const netTotal = Math.round(taxable + gstAmount);
 
+  function startEditInvoice(inv) {
+    let p = {};
+    try { p = JSON.parse(inv.payloadJson || "{}"); } catch {}
+    setEditingInvId(inv.id);
+    setPreviewInvId(inv.id);
+    setPatientId(inv.patientId || "");
+    if (Array.isArray(p.items) && p.items.length) setItems(p.items);
+    setDiscount(String(p.discountAmount ?? 0));
+    setGstPercent(String(p.gstPercent ?? 0));
+    setPaymentMode(p.paymentMode || "UPI");
+    setMarkPaidNow(Boolean(inv.paid));
+  }
+
+  function cancelEditInvoice() {
+    setEditingInvId(null);
+    setItems([{ description: "OPD Consultation Fee", qty: 1, rate: Number(tenant.defaultConsultationFee || 500) }]);
+    setDiscount("0");
+    setGstPercent("0");
+  }
+
   async function handleCreate(e) {
     e.preventDefault();
-    const pat = patients.find((p) => p.id === patientId) || patients[0];
-    if (!pat) return;
     const docObj = doctors.find((d) => d.id === doctorId) || doctors[0];
-    await onCreateInvoice({
-      patient: pat,
-      doctor: docObj,
-      items: items.filter((i) => i.description.trim()),
-      subTotal,
-      discountAmount: discountNum,
-      gstPercent: Number(gstPercent) || 0,
-      gstAmount,
-      netTotal,
-      paymentMode,
-      paidNow: markPaidNow,
-    });
-    setPreviewInvId(null);
+    if (editingInvId && onUpdateInvoice) {
+      await onUpdateInvoice(editingInvId, {
+        doctor: docObj,
+        items: items.filter((i) => i.description.trim()),
+        subTotal,
+        discountAmount: discountNum,
+        gstPercent: Number(gstPercent) || 0,
+        gstAmount,
+        netTotal,
+        paymentMode,
+        paidNow: markPaidNow,
+      });
+      setEditingInvId(null);
+    } else {
+      const pat = patients.find((p) => p.id === patientId) || patients[0];
+      if (!pat) return;
+      await onCreateInvoice({
+        patient: pat,
+        doctor: docObj,
+        items: items.filter((i) => i.description.trim()),
+        subTotal,
+        discountAmount: discountNum,
+        gstPercent: Number(gstPercent) || 0,
+        gstAmount,
+        netTotal,
+        paymentMode,
+        paidNow: markPaidNow,
+      });
+      setPreviewInvId(null);
+    }
   }
 
   const savedInv = previewInvId ? invoices.find((i) => i.id === previewInvId) : invoices[0];
@@ -738,15 +873,22 @@ export function BillingView({ tenant, patients, doctors = [], invoices, onCreate
             Payment Received Now (Mark Paid — ₹{netTotal})
           </label>
 
-          <button type="submit" className="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
-            Generate Invoice & Receipt (₹{netTotal})
-          </button>
+          <div className="flex gap-2">
+            {editingInvId && (
+              <button type="button" onClick={cancelEditInvoice} className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">
+                Cancel Edit
+              </button>
+            )}
+            <button type="submit" className="flex-1 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
+              {editingInvId ? `Update Invoice (₹${netTotal})` : `Generate Invoice & Receipt (₹${netTotal})`}
+            </button>
+          </div>
         </form>
 
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-500 uppercase">
-              <tr><th className="p-3">Invoice</th><th className="p-3">Patient</th><th className="p-3">Total</th><th className="p-3 text-right">Action</th></tr>
+              <tr><th className="p-3">Invoice</th><th className="p-3">Patient</th><th className="p-3">Total</th><th className="p-3 text-right">Actions</th></tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {invoices.map((inv) => (
@@ -754,12 +896,26 @@ export function BillingView({ tenant, patients, doctors = [], invoices, onCreate
                   <td className="p-3 font-mono font-semibold text-teal-700">{inv.invoiceNumber}</td>
                   <td className="p-3">{inv.patientName}</td>
                   <td className="p-3 font-bold">₹{Math.round(inv.netTotal || 0)}</td>
-                  <td className="p-3 text-right">
+                  <td className="p-3 text-right space-x-1.5">
                     {inv.paid ? (
                       <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px]">PAID</span>
                     ) : (
-                      <button type="button" onClick={(e) => { e.stopPropagation(); onMarkPaid(inv); }} className="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-bold text-[11px] cursor-pointer">Mark Paid</button>
+                      <button type="button" onClick={(e) => { e.stopPropagation(); onMarkPaid(inv); }} className="px-2 py-1 rounded-lg bg-teal-600 text-white font-bold text-[10px] cursor-pointer">Pay</button>
                     )}
+                    <button type="button" onClick={(e) => { e.stopPropagation(); startEditInvoice(inv); }} className="px-2 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-bold text-[10px] cursor-pointer">Edit</button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (window.confirm(`Delete invoice ${inv.invoiceNumber}?`)) {
+                          onDeleteInvoice?.(inv.id);
+                          if (previewInvId === inv.id) setPreviewInvId(null);
+                        }
+                      }}
+                      className="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[10px] cursor-pointer"
+                    >
+                      Del
+                    </button>
                   </td>
                 </tr>
               ))}
