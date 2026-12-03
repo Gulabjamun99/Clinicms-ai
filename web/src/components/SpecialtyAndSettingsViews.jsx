@@ -107,24 +107,88 @@ export function PharmacyView({ inventory, onAddMedicine }) {
   );
 }
 
-export function WhatsAppView({ requests }) {
+import { buildWhatsAppLink } from "../firebase";
+
+export function WhatsAppView({ tenant, requests, appointments = [] }) {
+  const now = new Date();
+  const todayStr = now.toLocaleDateString("en-GB");
+  const tmr = new Date(now);
+  tmr.setDate(tmr.getDate() + 1);
+  const tomorrowStr = tmr.toLocaleDateString("en-GB");
+
+  const activeApts = appointments.filter((a) => a.status !== "COMPLETED" && a.status !== "CANCELLED");
+  const todayApts = activeApts.filter((a) => a.date === todayStr);
+  const tomorrowApts = activeApts.filter((a) => a.date === tomorrowStr);
+
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-      <h2 className="text-sm font-bold text-slate-900">WhatsApp Self-Service Requests</h2>
-      <p className="text-xs text-slate-500">
-        Incoming BOOK / REPORT / BILL messages handled by your clinic&apos;s multi-tenant WhatsApp webhook.
-      </p>
-      <div className="space-y-2">
-        {requests.map((r) => (
-          <div key={r.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-            <div className="flex justify-between font-bold text-slate-900">
-              <span>{r.patientName} ({r.patientPhone})</span>
-              <span className="text-teal-700">{r.intentType} • {r.status}</span>
-            </div>
-            <div className="text-slate-600 mt-1">Msg: {r.incomingMessage}</div>
+    <div className="space-y-5">
+      <div className="grid lg:grid-cols-2 gap-4">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <div className="flex justify-between items-center">
+            <h2 className="text-sm font-bold text-slate-900">1-Day Before Reminders (Kal: {tomorrowStr})</h2>
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">{tomorrowApts.length}</span>
           </div>
-        ))}
-        {!requests.length && <div className="text-xs text-slate-400 py-4 text-center">No WhatsApp bot requests yet.</div>}
+          {tomorrowApts.map((a) => (
+            <div key={a.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+              <div>
+                <div className="font-bold text-slate-900">{a.patientName} ({a.timeSlot})</div>
+                <div className="text-[11px] text-slate-500">{a.doctorName} • {a.bookingSource || "DESK"}</div>
+              </div>
+              <a
+                href={buildWhatsAppLink(a.patientPhone, `Namaste ${a.patientName} ji, *${tenant?.name || "Clinic"}* se reminder: kal (${a.date}) aapka appointment ${a.doctorName} ke saath *${a.timeSlot}* par hai. Token: ${a.tokenNumber || "T-01"}.`)}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold shrink-0"
+              >
+                Send 1-Day WA (₹0)
+              </a>
+            </div>
+          ))}
+          {!tomorrowApts.length && <div className="text-xs text-slate-400 py-3">Kal ke liye koi scheduled appointment nahi hai.</div>}
+        </div>
+
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <div className="flex justify-between items-center">
+            <h2 className="text-sm font-bold text-slate-900">Same-Day Reminders (Aaj: {todayStr})</h2>
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800">{todayApts.length}</span>
+          </div>
+          {todayApts.map((a) => (
+            <div key={a.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+              <div>
+                <div className="font-bold text-slate-900">{a.patientName} ({a.timeSlot})</div>
+                <div className="text-[11px] text-slate-500">{a.doctorName} • Token: {a.tokenNumber || "T-01"}</div>
+              </div>
+              <a
+                href={buildWhatsAppLink(a.patientPhone, `Namaste ${a.patientName} ji, aaj (${a.date}) aapka appointment *${tenant?.name || "Clinic"}* me ${a.doctorName} ke saath *${a.timeSlot}* par hai. Kripya samay par pahunchein. Token: ${a.tokenNumber || "T-01"}.`)}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold shrink-0"
+              >
+                Send Same-Day WA (₹0)
+              </a>
+            </div>
+          ))}
+          {!todayApts.length && <div className="text-xs text-slate-400 py-3">Aaj ke liye koi pending appointment nahi hai.</div>}
+        </div>
+      </div>
+
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+        <h2 className="text-sm font-bold text-slate-900">WhatsApp Self-Service Bot Requests</h2>
+        <p className="text-xs text-slate-500">
+          Incoming BOOK / REPORT / BILL messages handled automatically when Meta Cloud API Bot is enabled.
+        </p>
+        <div className="space-y-2">
+          {requests.map((r) => (
+            <div key={r.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div className="flex justify-between font-bold text-slate-900">
+                <span>{r.patientName} ({r.patientPhone})</span>
+                <span className="text-teal-700">{r.intentType} • {r.status}</span>
+              </div>
+              <div className="text-slate-600 mt-1">Msg: {r.incomingMessage}</div>
+            </div>
+          ))}
+          {!requests.length && <div className="text-xs text-slate-400 py-4 text-center">No WhatsApp bot requests yet.</div>}
+        </div>
       </div>
     </div>
   );

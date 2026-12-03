@@ -332,6 +332,8 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
     { name: "Tab. Paracetamol 650mg", freq: "1-0-1 (Twice Daily)", timing: "After Food", duration: "3 Days" },
   ]);
   const [advice, setAdvice] = useState("Drink plenty of warm fluids and rest.");
+  const [followUpDate, setFollowUpDate] = useState("");
+  const [followUpSlot, setFollowUpSlot] = useState("10:30 AM");
   const [previewRxId, setPreviewRxId] = useState(null);
   const [editingRxId, setEditingRxId] = useState(null);
 
@@ -400,10 +402,13 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
         advice: advice.trim(),
         vitals,
         medsList: validMeds,
+        followUpDate,
+        followUpSlot,
       });
     }
     setDiagnosis("");
     setComplaints("");
+    setFollowUpDate("");
     setPreviewRxId(null);
   }
 
@@ -530,8 +535,21 @@ export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, 
           ))}
         </div>
 
+        <div className="grid sm:grid-cols-2 gap-2">
+          <div>
+            <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">5. Next Follow-up Date (Auto Queue)</label>
+            <input type="date" value={followUpDate} onChange={(e) => setFollowUpDate(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 text-xs" />
+          </div>
+          <div>
+            <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">Follow-up Time</label>
+            <select value={followUpSlot} onChange={(e) => setFollowUpSlot(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 text-xs">
+              {OPD_SLOTS.slice(0, -1).map((s) => <option key={s}>{s}</option>)}
+            </select>
+          </div>
+        </div>
+
         <div>
-          <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">5. Advice & Follow-up</label>
+          <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">6. Advice & Instructions</label>
           <input placeholder="Follow-up instructions" value={advice} onChange={(e) => setAdvice(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 text-xs" />
         </div>
 

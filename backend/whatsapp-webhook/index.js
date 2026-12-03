@@ -308,5 +308,51 @@ app.post("/webhook", async (req, res) => {
   }
 });
 
+// 3. Automated 1-Day Before & Same-Day Appointment Reminders (POST /cron/send-reminders)
+app.post("/cron/send-reminders", async (req, res) => {
+  const cronSecret = process.env.CRON_SECRET;
+  if (cronSecret && req.get("X-Cron-Secret") !== cronSecret) {
+    return res.sendStatus(401);
+  }
+  try {
+    const now = new Date();
+    const fmt = (d) =>
+      `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+    const todayStr = fmt(now);
+    const tmr = new Date(now);
+    tmr.setDate(tmr.getDate() + 1);
+    const tomorrowStr = fmt(tmr);
+
+    const clinicsSnap = await db.collection("clinics").where("whatsappAutoBotEnabled", "==", true).get();
+    let sentCount = 0;
+
+    for (const clinicSnap of clinicsSnap.docs) {
+      const clinic = clinicSnap.data();
+      if (!clinic.whatsappPhoneNumberId) continue;
+      const intSnap = await clinicSnap.ref.collection("integrations").doc("whatsapp").get();
+      const accessToken = intSnap.exists ? intSnap.data().accessToken : "";
+      if (!accessToken) continue;
+
+      for (const [label, dateStr] of [["1-DAY", tomorrowStr], ["SAME-DAY", todayStr]]) {
+        const aptsSnap = await clinicSnap.ref.collection("appointments").where("date", "==", dateStr).get();
+        for (const aptDoc of aptsSnap.docs) {
+          const a = aptDoc.data();
+          if (!a.patientPhone || a.status === "COMPLETED" || a.status === "CANCELLED") continue;
+          const msg =
+            label === "1-DAY"
+              ? `Namaste ${a.patientName} ji, *${clinic.name}* se reminder: kal (${a.date}) aapka appointment ${a.doctorName} ke saath *${a.timeSlot}* par hai. Token: ${a.tokenNumber || "T-01"}.`
+              : `Namaste ${a.patientName} ji, aaj (${a.date}) aapka appointment *${clinic.name}* me ${a.doctorName} ke saath *${a.timeSlot}* par hai. Kripya samay par pahunchein. Token: ${a.tokenNumber || "T-01"}.`;
+          await sendClinicWhatsAppReply(clinic.whatsappPhoneNumberId, accessToken, a.patientPhone, msg);
+          sentCount += 1;
+        }
+      }
+    }
+    return res.status(200).json({ ok: true, sentCount });
+  } catch (err) {
+    console.error("Reminder cron failed:", err);
+    return res.sendStatus(500);
+  }
+});
+
 const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => console.log(`ClinicOS AI Multi-Tenant WhatsApp webhook running on :${PORT}`));

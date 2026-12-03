@@ -353,7 +353,7 @@ export default function App() {
             appointments={appointments}
             patients={patients}
             doctors={doctors}
-            onCreateAppointment={async (pat, docObj, slot, dateStr) => {
+            onCreateAppointment={async (pat, docObj, slot, dateStr, source) => {
               const ref = doc(collection(db, "clinics", tenant.id, "appointments"));
               const tokenNumber = `T-${String(appointments.length + 1).padStart(2, "0")}`;
               await setDoc(ref, {
@@ -371,7 +371,7 @@ export default function App() {
                 timeSlot: slot,
                 status: "CONFIRMED",
                 tokenNumber,
-                bookingSource: "WEB_DESK",
+                bookingSource: source || "WEB_DESK",
                 createdAt: serverTimestamp(),
                 updatedAt: serverTimestamp(),
               });
@@ -391,7 +391,7 @@ export default function App() {
             selectedPatient={selectedPatient}
             doctors={doctors}
             prescriptions={prescriptions}
-            onCreateRx={async ({ patient, doctor, diagnosis, complaints, medsText, advice, vitals, medsList }) => {
+            onCreateRx={async ({ patient, doctor, diagnosis, complaints, medsText, advice, vitals, medsList, followUpDate, followUpSlot }) => {
               const ref = doc(collection(db, "clinics", tenant.id, "prescriptions"));
               const rxNumber = `RX-${Date.now().toString().slice(-6)}`;
               await setDoc(ref, {
@@ -407,10 +407,35 @@ export default function App() {
                 doctorCouncilRegNo: doctor.councilRegistrationNo || "REG-001",
                 diagnosis,
                 signatureApproved: true,
-                payloadJson: JSON.stringify({ complaints, medsText, advice, vitals, medsList }),
+                payloadJson: JSON.stringify({ complaints, medsText, advice, vitals, medsList, followUpDate, followUpSlot }),
                 createdAt: serverTimestamp(),
                 updatedAt: serverTimestamp(),
               });
+              if (followUpDate) {
+                const [yyyy, mm, dd] = followUpDate.split("-");
+                const formattedFollowUp = dd && mm && yyyy ? `${dd}/${mm}/${yyyy}` : followUpDate;
+                const aptRef = doc(collection(db, "clinics", tenant.id, "appointments"));
+                await setDoc(aptRef, {
+                  clinicId: tenant.id,
+                  ownerUid: tenant.ownerUid,
+                  memberUids: members,
+                  patientId: patient.id,
+                  patientName: patient.name,
+                  patientPhone: patient.phone || "",
+                  patientUhid: patient.uhid,
+                  doctorId: doctor.id,
+                  doctorName: doctor.name,
+                  specialty: doctor.specialization || tenant.clinicProfile,
+                  date: formattedFollowUp,
+                  timeSlot: followUpSlot || "10:30 AM",
+                  category: "Follow-up",
+                  status: "SCHEDULED",
+                  tokenNumber: `FU-${String(appointments.length + 1).padStart(2, "0")}`,
+                  bookingSource: "FOLLOW_UP",
+                  createdAt: serverTimestamp(),
+                  updatedAt: serverTimestamp(),
+                });
+              }
             }}
             onUpdateRx={async (rxId, { diagnosis, complaints, medsText, advice, vitals, medsList }) => {
               await updateDoc(doc(db, "clinics", tenant.id, "prescriptions", rxId), {
@@ -509,7 +534,7 @@ export default function App() {
             }}
           />
         )}
-        {activeTab === "whatsapp" && <WhatsAppView requests={whatsappRequests} />}
+        {activeTab === "whatsapp" && <WhatsAppView tenant={tenant} requests={whatsappRequests} appointments={appointments} />}
         {activeTab === "settings" && isOwner && (
           <SettingsAndRbacView
             tenant={tenant}
