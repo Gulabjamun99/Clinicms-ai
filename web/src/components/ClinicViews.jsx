@@ -264,69 +264,291 @@ export function QueueView({ appointments, patients, doctors, onCreateAppointment
 }
 
 export function EmrAndRxView({ tenant, selectedPatient, doctors, prescriptions, onCreateRx }) {
-  const [diagnosis, setDiagnosis] = useState("");
+  const activeDoc = doctors[0] || {
+    id: "doc_1",
+    name: "Dr. Clinic Physician",
+    qualification: "MBBS, MD",
+    specialization: tenant.clinicProfile || "General Medicine",
+    councilRegistrationNo: "REG-PENDING",
+  };
+
+  const [vitals, setVitals] = useState({ bp: "120/80", pulse: "76", temp: "98.6", weight: "" });
   const [complaints, setComplaints] = useState("");
-  const [medsText, setMedsText] = useState("Tab. Paracetamol 650mg | 1-0-1 | After Food | 3 Days");
+  const [diagnosis, setDiagnosis] = useState("");
+  const [meds, setMeds] = useState([
+    { name: "Tab. Paracetamol 650mg", freq: "1-0-1 (Twice Daily)", timing: "After Food", duration: "3 Days" },
+  ]);
   const [advice, setAdvice] = useState("Drink plenty of warm fluids and rest.");
+  const [previewRxId, setPreviewRxId] = useState(null);
+
+  function addMedRow() {
+    setMeds([...meds, { name: "", freq: "1-0-1 (Twice Daily)", timing: "After Food", duration: "5 Days" }]);
+  }
+
+  function updateMedRow(idx, field, val) {
+    setMeds(meds.map((m, i) => (i === idx ? { ...m, [field]: val } : m)));
+  }
+
+  function removeMedRow(idx) {
+    setMeds(meds.filter((_, i) => i !== idx));
+  }
 
   async function handleSaveRx(e) {
     e.preventDefault();
     if (!selectedPatient || !diagnosis.trim()) return;
-    const doc = doctors[0] || { id: "doc_1", name: "Clinic Doctor", councilRegistrationNo: "REG-001" };
+    const validMeds = meds.filter((m) => m.name.trim());
+    const medsText = validMeds.map((m) => `${m.name} | ${m.freq} | ${m.timing} | ${m.duration}`).join("\n");
     await onCreateRx({
       patient: selectedPatient,
-      doctor: doc,
+      doctor: activeDoc,
       diagnosis: diagnosis.trim(),
       complaints: complaints.trim(),
-      medsText: medsText.trim(),
+      medsText,
       advice: advice.trim(),
+      vitals,
+      medsList: validMeds,
     });
     setDiagnosis("");
     setComplaints("");
+    setPreviewRxId(null);
   }
 
+  const savedPreview = previewRxId ? prescriptions.find((r) => r.id === previewRxId) : prescriptions[0];
+  let parsedPayload = {};
+  if (savedPreview?.payloadJson) {
+    try { parsedPayload = JSON.parse(savedPreview.payloadJson); } catch {}
+  }
+
+  // Live preview falls back to current draft if doctor is typing, or shows selected saved Rx
+  const showDraft = Boolean(diagnosis.trim() || complaints.trim());
+  const displayRxNumber = showDraft ? "DRAFT PREVIEW" : savedPreview?.rxNumber || "RX-NEW";
+  const displayPatientName = showDraft ? selectedPatient?.name || "Select Patient" : savedPreview?.patientName || selectedPatient?.name || "Patient";
+  const displayPatientUhid = showDraft ? selectedPatient?.uhid || "—" : savedPreview?.patientUhid || selectedPatient?.uhid || "—";
+  const displayComplaints = showDraft ? complaints : parsedPayload.complaints || "";
+  const displayDiagnosis = showDraft ? diagnosis : savedPreview?.diagnosis || "";
+  const displayAdvice = showDraft ? advice : parsedPayload.advice || advice;
+  const displayVitals = showDraft ? vitals : parsedPayload.vitals || vitals;
+  const displayMeds = showDraft
+    ? meds.filter((m) => m.name.trim())
+    : Array.isArray(parsedPayload.medsList) && parsedPayload.medsList.length
+    ? parsedPayload.medsList
+    : String(parsedPayload.medsText || "")
+        .split("\n")
+        .filter(Boolean)
+        .map((line) => {
+          const [name = "", freq = "", timing = "", duration = ""] = line.split("|").map((s) => s.trim());
+          return { name, freq, timing, duration };
+        });
+
   return (
-    <div className="grid lg:grid-cols-2 gap-5">
-      <form onSubmit={handleSaveRx} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 no-print">
-        <h2 className="text-sm font-bold text-slate-900">
-          Consultation EMR {selectedPatient ? `— ${selectedPatient.name} (${selectedPatient.uhid})` : "(Select a patient first)"}
-        </h2>
-        <textarea placeholder="Chief Complaints & Clinical Findings" value={complaints} onChange={(e) => setComplaints(e.target.value)} rows={2} className="w-full p-3 rounded-xl border border-slate-200 text-sm" />
-        <input required placeholder="Working Diagnosis & ICD-10 *" value={diagnosis} onChange={(e) => setDiagnosis(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 text-sm" />
-        <textarea placeholder="Medications (one per line: Name | Freq | Timing | Days)" value={medsText} onChange={(e) => setMedsText(e.target.value)} rows={3} className="w-full p-3 rounded-xl border border-slate-200 text-xs font-mono" />
-        <input placeholder="Follow-up Advice" value={advice} onChange={(e) => setAdvice(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 text-sm" />
+    <div className="grid xl:grid-cols-12 gap-5 items-start">
+      <form onSubmit={handleSaveRx} className="xl:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-4 no-print">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-extrabold text-slate-900">
+            Doctor Consultation Form
+          </h2>
+          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800">
+            {selectedPatient ? `${selectedPatient.name} (${selectedPatient.uhid})` : "Select a patient first"}
+          </span>
+        </div>
+
+        <div>
+          <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">1. Patient Vitals</label>
+          <div className="grid grid-cols-4 gap-2">
+            <input placeholder="BP (120/80)" value={vitals.bp} onChange={(e) => setVitals({ ...vitals, bp: e.target.value })} className="px-2.5 py-2 rounded-xl border border-slate-200 text-xs" />
+            <input placeholder="Pulse (/min)" value={vitals.pulse} onChange={(e) => setVitals({ ...vitals, pulse: e.target.value })} className="px-2.5 py-2 rounded-xl border border-slate-200 text-xs" />
+            <input placeholder="Temp (°F)" value={vitals.temp} onChange={(e) => setVitals({ ...vitals, temp: e.target.value })} className="px-2.5 py-2 rounded-xl border border-slate-200 text-xs" />
+            <input placeholder="Wt (kg)" value={vitals.weight} onChange={(e) => setVitals({ ...vitals, weight: e.target.value })} className="px-2.5 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">2. Chief Complaints & Findings</label>
+          <textarea placeholder="e.g. Fever & sore throat since 2 days..." value={complaints} onChange={(e) => setComplaints(e.target.value)} rows={2} className="w-full p-2.5 rounded-xl border border-slate-200 text-xs" />
+        </div>
+
+        <div>
+          <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">3. Working Diagnosis *</label>
+          <input required placeholder="e.g. Acute Pharyngitis (J02.9)" value={diagnosis} onChange={(e) => setDiagnosis(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 text-xs font-semibold" />
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="text-[11px] font-bold text-slate-500 uppercase">4. Medicines (℞)</label>
+            <button type="button" onClick={addMedRow} className="text-xs font-bold text-teal-700 hover:underline cursor-pointer">+ Add Medicine</button>
+          </div>
+          {meds.map((m, idx) => (
+            <div key={idx} className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div className="flex gap-2">
+                <input
+                  placeholder="Medicine Name + Strength (e.g. Tab. Augmentin 625)"
+                  value={m.name}
+                  onChange={(e) => updateMedRow(idx, "name", e.target.value)}
+                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold"
+                />
+                {meds.length > 1 && (
+                  <button type="button" onClick={() => removeMedRow(idx)} className="px-2 text-rose-600 font-bold text-xs cursor-pointer">×</button>
+                )}
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                <select value={m.freq} onChange={(e) => updateMedRow(idx, "freq", e.target.value)} className="px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px]">
+                  <option>1-0-1 (Twice Daily)</option>
+                  <option>1-1-1 (Thrice Daily)</option>
+                  <option>1-0-0 (Morning)</option>
+                  <option>0-0-1 (Night)</option>
+                  <option>SOS (When Needed)</option>
+                </select>
+                <select value={m.timing} onChange={(e) => updateMedRow(idx, "timing", e.target.value)} className="px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px]">
+                  <option>After Food</option>
+                  <option>Before Food</option>
+                  <option>Empty Stomach</option>
+                  <option>At Bedtime</option>
+                </select>
+                <select value={m.duration} onChange={(e) => updateMedRow(idx, "duration", e.target.value)} className="px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px]">
+                  <option>3 Days</option>
+                  <option>5 Days</option>
+                  <option>7 Days</option>
+                  <option>10 Days</option>
+                  <option>15 Days</option>
+                  <option>1 Month</option>
+                </select>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div>
+          <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">5. Advice & Follow-up</label>
+          <input placeholder="Follow-up instructions" value={advice} onChange={(e) => setAdvice(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 text-xs" />
+        </div>
+
         <button type="submit" disabled={!selectedPatient} className="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold disabled:opacity-40 cursor-pointer">
           Sign & Save Prescription (Immutable)
         </button>
       </form>
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-        <div className="flex items-center justify-between no-print">
-          <h2 className="text-sm font-bold text-slate-900">Recent Prescriptions</h2>
-          <button onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold cursor-pointer">
-            <Printer className="w-3.5 h-3.5" /> Print A4
-          </button>
+      <div className="xl:col-span-7 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 no-print">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-slate-700">Saved Rx:</span>
+            <select
+              value={previewRxId || savedPreview?.id || ""}
+              onChange={(e) => setPreviewRxId(e.target.value)}
+              className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs"
+            >
+              {prescriptions.map((r) => (
+                <option key={r.id} value={r.id}>{r.rxNumber} — {r.patientName}</option>
+              ))}
+              {!prescriptions.length && <option value="">Live Draft</option>}
+            </select>
+          </div>
+          <div className="flex gap-2">
+            <button onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
+              <Printer className="w-3.5 h-3.5" /> Print A4 Letterhead
+            </button>
+            <a
+              href={buildWhatsAppLink(
+                selectedPatient?.phone || "",
+                `*${tenant.name}* (${displayRxNumber})\nPatient: ${displayPatientName}\nDiagnosis: ${displayDiagnosis}\n\n*Rx:*\n${displayMeds.map((m, i) => `${i + 1}. ${m.name} — ${m.freq}, ${m.timing} (${m.duration})`).join("\n")}\n\nAdvice: ${displayAdvice}`
+              )}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold"
+            >
+              <MessageCircle className="w-3.5 h-3.5" /> WhatsApp (₹0)
+            </a>
+          </div>
         </div>
-        <div className="space-y-2.5">
-          {prescriptions.slice(0, 6).map((rx) => (
-            <div key={rx.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1">
-              <div className="flex justify-between text-xs font-bold text-slate-900">
-                <span>{rx.rxNumber} • {rx.patientName}</span>
-                <span className="text-teal-700">{rx.doctorName}</span>
-              </div>
-              <div className="text-xs text-slate-700">Dx: {rx.diagnosis}</div>
-              <div className="pt-1 flex gap-2 no-print">
-                <a
-                  href={buildWhatsAppLink(selectedPatient?.phone || "", `*${tenant.name}* Rx (${rx.rxNumber})\nPatient: ${rx.patientName}\nDiagnosis: ${rx.diagnosis}`)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold"
-                >
-                  <MessageCircle className="w-3 h-3" /> Send via WhatsApp (₹0)
-                </a>
+
+        {/* Authentic Indian Doctor Stamp Pad / A4 Letterhead Prescription Sheet */}
+        <div className="bg-white rounded-2xl border-2 border-slate-800 overflow-hidden shadow-sm">
+          {/* Letterhead Header */}
+          <div className="bg-slate-900 text-white px-6 py-5 flex flex-wrap justify-between items-start gap-4 border-b-4 border-teal-500">
+            <div>
+              <div className="text-xl font-extrabold tracking-tight uppercase">{tenant.name}</div>
+              <div className="text-xs text-slate-300 mt-0.5">{tenant.tagline || "Compassionate, Modern & Patient-First Healthcare"}</div>
+              <div className="text-[11px] text-slate-400 mt-1">
+                {[tenant.city, tenant.phone].filter(Boolean).join(" • ")}
               </div>
             </div>
-          ))}
+            <div className="text-right">
+              <div className="text-sm font-extrabold text-teal-300">{savedPreview?.doctorName || activeDoc.name}</div>
+              <div className="text-[11px] text-slate-200">{activeDoc.qualification || "MBBS, MD"} • {activeDoc.specialization || "Physician"}</div>
+              <div className="inline-block mt-1 px-2 py-0.5 rounded bg-white/10 text-[10px] font-mono text-slate-200">
+                Reg. No: {savedPreview?.doctorCouncilRegNo || activeDoc.councilRegistrationNo || "REG-001"}
+              </div>
+            </div>
+          </div>
+
+          <div className="p-6 space-y-5">
+            {/* Patient & Vitals Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div><span className="text-slate-400 block text-[10px] uppercase">Patient</span><span className="font-bold text-slate-900">{displayPatientName}</span></div>
+              <div><span className="text-slate-400 block text-[10px] uppercase">UHID</span><span className="font-mono font-bold text-teal-700">{displayPatientUhid}</span></div>
+              <div><span className="text-slate-400 block text-[10px] uppercase">Rx No. / Date</span><span className="font-semibold text-slate-800">{displayRxNumber} • {new Date().toLocaleDateString("en-IN")}</span></div>
+              <div>
+                <span className="text-slate-400 block text-[10px] uppercase">Vitals</span>
+                <span className="font-semibold text-slate-800">
+                  {[displayVitals?.bp && `BP ${displayVitals.bp}`, displayVitals?.pulse && `P ${displayVitals.pulse}`, displayVitals?.temp && `T ${displayVitals.temp}°F`].filter(Boolean).join(" | ") || "—"}
+                </span>
+              </div>
+            </div>
+
+            {/* Clinical Findings & Diagnosis */}
+            <div className="grid sm:grid-cols-2 gap-4 text-xs border-b border-slate-200 pb-4">
+              <div>
+                <div className="text-[10px] font-bold uppercase text-slate-400">Chief Complaints / Findings</div>
+                <div className="text-slate-800 mt-1">{displayComplaints || "—"}</div>
+              </div>
+              <div>
+                <div className="text-[10px] font-bold uppercase text-slate-400">Diagnosis</div>
+                <div className="font-bold text-slate-900 mt-1">{displayDiagnosis || "—"}</div>
+              </div>
+            </div>
+
+            {/* Structured Rx Table */}
+            <div>
+              <div className="text-base font-extrabold text-slate-900 mb-2">℞ Prescribed Medications</div>
+              <table className="w-full text-left text-xs border border-slate-200 rounded-lg overflow-hidden">
+                <thead className="bg-slate-100 text-slate-600 uppercase text-[10px]">
+                  <tr>
+                    <th className="p-2.5 w-8">#</th>
+                    <th className="p-2.5">Medicine</th>
+                    <th className="p-2.5">Dosage / Frequency</th>
+                    <th className="p-2.5">Meal Timing</th>
+                    <th className="p-2.5">Duration</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {displayMeds.map((m, i) => (
+                    <tr key={i}>
+                      <td className="p-2.5 font-bold text-slate-500">{i + 1}</td>
+                      <td className="p-2.5 font-bold text-slate-900">{m.name}</td>
+                      <td className="p-2.5 text-slate-800">{m.freq}</td>
+                      <td className="p-2.5 text-slate-700">{m.timing}</td>
+                      <td className="p-2.5 font-semibold text-slate-900">{m.duration}</td>
+                    </tr>
+                  ))}
+                  {!displayMeds.length && (
+                    <tr><td colSpan={5} className="p-4 text-center text-slate-400">Add medicines on the left form to preview ℞ table.</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Advice & Doctor Stamp Box */}
+            <div className="pt-4 border-t border-slate-200 flex flex-wrap justify-between items-end gap-4">
+              <div className="text-xs max-w-md">
+                <div className="text-[10px] font-bold uppercase text-slate-400">Advice & Follow-up</div>
+                <div className="text-slate-800 mt-1">{displayAdvice || "—"}</div>
+              </div>
+              <div className="border-2 border-dashed border-slate-300 rounded-xl px-5 py-3 text-center min-w-[190px]">
+                <div className="text-xs font-extrabold text-slate-900">{savedPreview?.doctorName || activeDoc.name}</div>
+                <div className="text-[10px] text-slate-500">Reg: {savedPreview?.doctorCouncilRegNo || activeDoc.councilRegistrationNo || "REG-001"}</div>
+                <div className="text-[9px] font-bold uppercase tracking-wider text-teal-700 mt-1">Digitally Signed • Clinic Stamp</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

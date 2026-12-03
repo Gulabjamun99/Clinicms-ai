@@ -391,7 +391,7 @@ export default function App() {
             selectedPatient={selectedPatient}
             doctors={doctors}
             prescriptions={prescriptions}
-            onCreateRx={async ({ patient, doctor, diagnosis, complaints, medsText, advice }) => {
+            onCreateRx={async ({ patient, doctor, diagnosis, complaints, medsText, advice, vitals, medsList }) => {
               const ref = doc(collection(db, "clinics", tenant.id, "prescriptions"));
               const rxNumber = `RX-${Date.now().toString().slice(-6)}`;
               await setDoc(ref, {
@@ -407,7 +407,7 @@ export default function App() {
                 doctorCouncilRegNo: doctor.councilRegistrationNo || "REG-001",
                 diagnosis,
                 signatureApproved: true,
-                payloadJson: JSON.stringify({ complaints, medsText, advice }),
+                payloadJson: JSON.stringify({ complaints, medsText, advice, vitals, medsList }),
                 createdAt: serverTimestamp(),
                 updatedAt: serverTimestamp(),
               });
