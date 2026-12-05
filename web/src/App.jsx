@@ -25,7 +25,7 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
-import { auth, db, logoutUser, createStaffSubAccount } from "./firebase";
+import { auth, db, logoutUser, createStaffSubAccount, downloadJsonBackup } from "./firebase";
 import AuthView from "./components/AuthView";
 import OnboardingWizard from "./components/OnboardingWizard";
 import { DashboardView, PatientsView, QueueView, EmrAndRxView, BillingView } from "./components/ClinicViews";
@@ -91,7 +91,12 @@ export default function App() {
         setNoClinicFound(true);
       }
     });
-    return () => unsub();
+    const activePrescriptions = prescriptions.filter((r) => !r.deleted);
+  const activeInvoices = invoices.filter((i) => !i.deleted);
+  const deletedPrescriptions = prescriptions.filter((r) => r.deleted);
+  const deletedInvoices = invoices.filter((i) => i.deleted);
+
+  return () => unsub();
   }, [user]);
 
   useEffect(() => {
@@ -121,7 +126,12 @@ export default function App() {
         )
       );
     }
-    return () => unsubs.forEach((u) => u());
+    const activePrescriptions = prescriptions.filter((r) => !r.deleted);
+  const activeInvoices = invoices.filter((i) => !i.deleted);
+  const deletedPrescriptions = prescriptions.filter((r) => r.deleted);
+  const deletedInvoices = invoices.filter((i) => i.deleted);
+
+  return () => unsubs.forEach((u) => u());
   }, [user, tenant?.id, tenant?.ownerUid]);
 
   if (user === undefined) {
@@ -171,7 +181,12 @@ export default function App() {
   }
 
   if (noClinicFound) {
-    return (
+    const activePrescriptions = prescriptions.filter((r) => !r.deleted);
+  const activeInvoices = invoices.filter((i) => !i.deleted);
+  const deletedPrescriptions = prescriptions.filter((r) => r.deleted);
+  const deletedInvoices = invoices.filter((i) => i.deleted);
+
+  return (
       <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
         <div className="max-w-2xl w-full bg-white rounded-3xl p-7 shadow-2xl space-y-5">
           <div className="flex justify-between items-center">
@@ -222,7 +237,12 @@ export default function App() {
 
   const isOwner = tenant.ownerUid === user.uid;
   if (isOwner && !tenant.onboardingCompleted && !onboardingSkipped) {
-    return (
+    const activePrescriptions = prescriptions.filter((r) => !r.deleted);
+  const activeInvoices = invoices.filter((i) => !i.deleted);
+  const deletedPrescriptions = prescriptions.filter((r) => r.deleted);
+  const deletedInvoices = invoices.filter((i) => i.deleted);
+
+  return (
       <OnboardingWizard
         initialTenant={tenant}
         onSkip={() => setOnboardingSkipped(true)}
@@ -265,6 +285,11 @@ export default function App() {
     setJoinCode("");
   }
 
+  const activePrescriptions = prescriptions.filter((r) => !r.deleted);
+  const activeInvoices = invoices.filter((i) => !i.deleted);
+  const deletedPrescriptions = prescriptions.filter((r) => r.deleted);
+  const deletedInvoices = invoices.filter((i) => i.deleted);
+
   return (
     <div className="min-h-screen flex bg-slate-50">
       <aside className="w-64 bg-slate-900 text-white flex flex-col justify-between p-4 shrink-0 no-print">
@@ -278,7 +303,12 @@ export default function App() {
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
-              return (
+              const activePrescriptions = prescriptions.filter((r) => !r.deleted);
+  const activeInvoices = invoices.filter((i) => !i.deleted);
+  const deletedPrescriptions = prescriptions.filter((r) => r.deleted);
+  const deletedInvoices = invoices.filter((i) => i.deleted);
+
+  return (
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
@@ -321,7 +351,7 @@ export default function App() {
             role={role}
             patients={patients}
             appointments={appointments}
-            invoices={invoices}
+            invoices={activeInvoices}
             onNavigate={setActiveTab}
           />
         )}
@@ -418,7 +448,7 @@ export default function App() {
             tenant={tenant}
             selectedPatient={selectedPatient}
             doctors={doctors}
-            prescriptions={prescriptions}
+            prescriptions={activePrescriptions}
             onCreateRx={async ({ patient, doctor, diagnosis, complaints, medsText, advice, vitals, medsList, followUpDate, followUpSlot }) => {
               const ref = doc(collection(db, "clinics", tenant.id, "prescriptions"));
               const rxNumber = `RX-${Date.now().toString().slice(-6)}`;
@@ -473,7 +503,12 @@ export default function App() {
               });
             }}
             onDeleteRx={async (rxId) => {
-              await deleteDoc(doc(db, "clinics", tenant.id, "prescriptions", rxId));
+              await updateDoc(doc(db, "clinics", tenant.id, "prescriptions", rxId), {
+                deleted: true,
+                deletedAt: new Date().toISOString(),
+                deletedBy: user.email || user.uid,
+                updatedAt: serverTimestamp(),
+              });
             }}
           />
         )}
@@ -483,7 +518,7 @@ export default function App() {
             tenant={tenant}
             patients={patients}
             doctors={doctors}
-            invoices={invoices}
+            invoices={activeInvoices}
             selectedPatient={selectedPatient}
             onCreateInvoice={async ({ patient, doctor, items, subTotal, discountAmount, gstPercent, gstAmount, netTotal, paymentMode, paidNow }) => {
               const ref = doc(collection(db, "clinics", tenant.id, "invoices"));
@@ -534,7 +569,12 @@ export default function App() {
               });
             }}
             onDeleteInvoice={async (invId) => {
-              await deleteDoc(doc(db, "clinics", tenant.id, "invoices", invId));
+              await updateDoc(doc(db, "clinics", tenant.id, "invoices", invId), {
+                deleted: true,
+                deletedAt: new Date().toISOString(),
+                deletedBy: user.email || user.uid,
+                updatedAt: serverTimestamp(),
+              });
             }}
             onMarkPaid={async (inv) => {
               await updateDoc(doc(db, "clinics", tenant.id, "invoices", inv.id), {
@@ -570,6 +610,38 @@ export default function App() {
             doctors={doctors}
             staffList={staffList}
             joinRequests={joinRequests}
+            deletedPrescriptions={deletedPrescriptions}
+            deletedInvoices={deletedInvoices}
+            onDownloadBackup={() => {
+              const dateTag = new Date().toISOString().slice(0, 10);
+              downloadJsonBackup(`${tenant.name.replace(/\s+/g, "_")}_Full_Backup_${dateTag}.json`, {
+                exportedAt: new Date().toISOString(),
+                clinic: tenant,
+                doctors,
+                staff: staffList,
+                patients,
+                appointments,
+                prescriptions,
+                invoices,
+                inventory,
+              });
+            }}
+            onRestoreRx={async (rxId) => {
+              await updateDoc(doc(db, "clinics", tenant.id, "prescriptions", rxId), {
+                deleted: false,
+                deletedAt: "",
+                deletedBy: "",
+                updatedAt: serverTimestamp(),
+              });
+            }}
+            onRestoreInvoice={async (invId) => {
+              await updateDoc(doc(db, "clinics", tenant.id, "invoices", invId), {
+                deleted: false,
+                deletedAt: "",
+                deletedBy: "",
+                updatedAt: serverTimestamp(),
+              });
+            }}
             onSaveTenant={async (updated) => {
               const { id, ownerUid, createdAt, ...rest } = updated;
               await updateDoc(doc(db, "clinics", tenant.id), { ...rest, updatedAt: serverTimestamp() });

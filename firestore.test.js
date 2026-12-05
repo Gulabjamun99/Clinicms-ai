@@ -285,7 +285,7 @@ test("Ghost fields, future timestamps, and immutable Rx/Payment/Audit tampering 
       updatedAt: new Date(Date.now() - 1000),
     })
   );
-  await assertSucceeds(
+  await assertFails(
     ownerDb.collection("clinics").doc(CLINIC_ID).collection("prescriptions").doc("rx_1").delete()
   );
 
